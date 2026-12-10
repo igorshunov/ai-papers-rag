@@ -7,7 +7,7 @@ from ragsearch.vector import modes
 
 
 def rank_question(item, mode):
-    result = retrieve(SearchOptions(q=item["question"], k=5, mode=mode))
+    result = retrieve(SearchOptions(q=item["question"], k=5, mode=mode), full=True)
     if result["mode_used"] != mode:
         raise RuntimeError(f"Requested {mode}, used {result['mode_used']}")
     return next(
@@ -29,7 +29,7 @@ def evaluate():
         raise ValueError("No evaluation questions")
     report = "# Оценка поиска\n\n"
     report += f"Вопросов: {len(questions)}. Релевантность задана ссылками.\n\n"
-    report += "| Режим | Группа | Recall@1 | Recall@3 | Recall@5 | MRR@5 |\n"
+    report += "| Режим | Группа | Recall@1 | Recall@3 | Recall@5 | MRR |\n"
     report += "|---|---|---:|---:|---:|---:|\n"
     groups = ["en_to_en", "ru_to_ru", "ru_to_en", "all"]
     for mode in modes():
@@ -49,6 +49,10 @@ def evaluate():
                     + " | ".join(f"{v:.3f}" for v in metrics(selected))
                     + " |\n"
                 )
-    report += "\nВыборка мала; вопросы составлены по прочитанным документам корпуса.\n"
+    report += (
+        "\nMRR рассчитан по полному ранжированию BM25 и векторного поиска; гибрид "
+        "ранжирует объединение первых 50 кандидатов каждого из них. Выборка мала; "
+        "вопросы составлены по прочитанным документам корпуса.\n"
+    )
     Path("eval/report.md").write_text(report)
     print(report)

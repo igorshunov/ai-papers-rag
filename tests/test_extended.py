@@ -240,3 +240,14 @@ def test_llm_transport_error_falls_back(monkeypatch):
 def test_stylesheet_endpoint(indexed):
     response = TestClient(app).get("/style.css")
     assert response.status_code == 200 and "text/css" in response.headers["content-type"]
+
+
+def test_mrr_rank_can_exceed_five(tmp_path, monkeypatch):
+    from ragsearch.evaluation import rank_question
+
+    monkeypatch.setattr("ragsearch.storage.DB", tmp_path / "eval.sqlite3")
+    with connect() as db:
+        for number in range(6):
+            save(db, {"url": str(number), "title": "T", "text": f"apple {number}", "source": "rss"})
+        index(db)
+    assert rank_question({"question": "apple", "urls": ["5"]}, "bm25") == 6
