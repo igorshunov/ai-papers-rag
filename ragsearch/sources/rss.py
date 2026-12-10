@@ -10,8 +10,16 @@ from bs4 import BeautifulSoup
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
+def block_text(node):
+    for element in node.select("p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,br"):
+        element.insert_before("\n")
+        element.insert_after("\n")
+    text = node.get_text("", strip=False)
+    return "\n".join(line for raw in text.splitlines() if (line := " ".join(raw.split())))
+
+
 def clean_html(text):
-    return BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
+    return block_text(BeautifulSoup(text or "", "html.parser"))
 
 
 def parse_date(value):
@@ -75,8 +83,9 @@ def article_text(fetch, url):
         soup = BeautifulSoup(fetch.get(url).text, "html.parser")
         for node in soup.select("script,style,nav,footer,header,aside"):
             node.decompose()
-        main = soup.find("article") or soup.find("main")
-        return main.get_text(" ", strip=True) if main else ""
+        main = soup.select_one("#post-content-body, .tm-article-body, .article-formatted-body")
+        main = main or soup.find("article") or soup.find("main")
+        return block_text(main) if main else ""
     except httpx.HTTPError as exc:
         print(f"Article error {url}: {exc}", flush=True)
         return ""
@@ -84,7 +93,7 @@ def article_text(fetch, url):
 
 def enrich_article(fetch, item, existing):
     item["url"] = re.sub(r"\?.*$", "", item["url"])
-    signature = "|".join([item["text"], item["published_at"] or "", *item["tags"]])
+    signature = "|".join(["blocks-v2", item["text"], item["published_at"] or "", *item["tags"]])
     item["feed_hash"] = hashlib.sha256(signature.encode()).hexdigest()
     cached = existing.get(item["url"])
     if cached and cached[0] == item["feed_hash"]:

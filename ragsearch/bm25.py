@@ -84,3 +84,12 @@ def search(db, query, k=5, **filters):
         row["score"] = score
         result.append(row)
     return result
+
+
+def idf_weights(db, query):
+    total = db.execute("SELECT count(*) FROM chunks").fetchone()[0]
+    result = {}
+    for word in set(tokens(query)):
+        frequency = db.execute("SELECT count(*) FROM postings WHERE term=?", (word,)).fetchone()[0]
+        result[word] = math.log(1 + (total - frequency + 0.5) / (frequency + 0.5))
+    return result

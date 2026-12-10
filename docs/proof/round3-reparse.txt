@@ -1,0 +1,83 @@
+Reparsed 20 feed items
+Reparsed 40 feed items
+Reparsed 60 feed items
+Reparsed 80 feed items
+Reparsed 100 feed items
+Reparsed 120 feed items
+Reparsed 140 feed items
+Reparsed 160 feed items
+Reparsed 180 feed items
+Reparsed 200 feed items
+Reparsed 220 feed items
+Reparsed 240 feed items
+Reparsed 260 feed items
+Reparsed 280 feed items
+Reparsed 300 feed items
+Reparsed 320 feed items
+Reparsed 340 feed items
+Reparsed 360 feed items
+Reindexed 340 documents in 81.33 seconds
+Vector index: 32/1926
+Vector index: 64/1926
+Vector index: 96/1926
+Vector index: 128/1926
+Vector index: 160/1926
+Vector index: 192/1926
+Vector index: 224/1926
+Vector index: 256/1926
+Vector index: 288/1926
+Vector index: 320/1926
+Vector index: 352/1926
+Vector index: 384/1926
+Vector index: 416/1926
+Vector index: 448/1926
+Vector index: 480/1926
+Vector index: 512/1926
+Vector index: 544/1926
+Vector index: 576/1926
+Vector index: 608/1926
+Vector index: 640/1926
+Vector index: 672/1926
+Vector index: 704/1926
+Vector index: 736/1926
+Vector index: 768/1926
+Vector index: 800/1926
+Vector index: 832/1926
+Vector index: 864/1926
+Vector index: 896/1926
+Vector index: 928/1926
+Vector index: 960/1926
+Vector index: 992/1926
+Vector index: 1024/1926
+Vector index: 1056/1926
+Vector index: 1088/1926
+Vector index: 1120/1926
+Vector index: 1152/1926
+Vector index: 1184/1926
+Vector index: 1216/1926
+Vector index: 1248/1926
+Vector index: 1280/1926
+Vector index: 1312/1926
+Vector index: 1344/1926
+Vector index: 1376/1926
+Vector index: 1408/1926
+Vector index: 1440/1926
+Vector index: 1472/1926
+Vector index: 1504/1926
+Vector index: 1536/1926
+Vector index: 1568/1926
+Vector index: 1600/1926
+Vector index: 1632/1926
+Vector index: 1664/1926
+Vector index: 1696/1926
+Vector index: 1728/1926
+Vector index: 1760/1926
+Vector index: 1792/1926
+Vector index: 1824/1926
+Vector index: 1856/1926
+Vector index: 1888/1926
+Vector index: 1920/1926
+Vector index: 1926/1926
+Embedded changed chunks in 18.81 seconds
+{"lab_blog:changed": 236, "lab_blog:new": 1, "lab_blog:unchanged": 12, "habr:changed": 103, "habr:unchanged": 17}
+exit: 0

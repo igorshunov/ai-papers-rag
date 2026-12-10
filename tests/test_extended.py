@@ -172,8 +172,18 @@ def test_llm_http_failure_falls_back(monkeypatch):
     monkeypatch.setattr(
         "ragsearch.llm.httpx.Client", lambda **kwargs: real_client(transport=transport)
     )
-    result = answer_with_fallback("apple", [{"text": "apple text."}])
-    assert "apple text" in result and "недоступна" in result
+    result = answer_with_fallback(
+        "apple",
+        [
+            {
+                "text": (
+                    "Apple text describes a relevant research paper with many useful details. "
+                    "This sentence gives additional context about the same research paper."
+                )
+            }
+        ],
+    )
+    assert "Apple text" in result and "недоступна" in result
 
 
 def test_options_export_filters():
@@ -202,15 +212,31 @@ def test_feed_without_description_fetches_article():
 
 def test_llm_invalid_citation_falls_back(monkeypatch):
     monkeypatch.setattr("ragsearch.llm.generate", lambda question, fragments: "No citation")
-    result = answer_with_fallback("apple", [{"text": "apple result."}])
-    assert "apple result" in result and "недоступна" in result
+    result = answer_with_fallback(
+        "apple",
+        [
+            {
+                "text": (
+                    "Apple result explains a relevant study with several useful details. "
+                    "This sentence gives additional context about the same research paper."
+                )
+            }
+        ],
+    )
+    assert "Apple result" in result and "недоступна" in result
 
 
 def test_cross_language_answer_quotes_source_when_no_terms_match():
     from ragsearch.answer import answer
 
     fragments = [
-        {"text": "A short title. A long scientific abstract with useful information about models."}
+        {
+            "text": (
+                "A short title. A long scientific abstract with useful information about models. "
+                "Another complete scientific sentence describes the researchers "
+                "and their key findings."
+            )
+        }
     ]
     result = answer("русский вопрос", fragments)
     assert "scientific abstract" in result and "[1]" in result
@@ -233,8 +259,18 @@ def test_llm_transport_error_falls_back(monkeypatch):
         "ragsearch.llm.httpx.Client",
         lambda **kwargs: real_client(transport=httpx.MockTransport(fail)),
     )
-    result = answer_with_fallback("apple", [{"text": "apple result."}])
-    assert "apple result" in result and "недоступна" in result
+    result = answer_with_fallback(
+        "apple",
+        [
+            {
+                "text": (
+                    "Apple result explains a relevant study with several useful details. "
+                    "This sentence gives additional context about the same research paper."
+                )
+            }
+        ],
+    )
+    assert "Apple result" in result and "недоступна" in result
 
 
 def test_stylesheet_endpoint(indexed):
@@ -251,3 +287,96 @@ def test_mrr_rank_can_exceed_five(tmp_path, monkeypatch):
             save(db, {"url": str(number), "title": "T", "text": f"apple {number}", "source": "rss"})
         index(db)
     assert rank_question({"question": "apple", "urls": ["5"]}, "bm25") == 6
+
+
+def test_habr_blocks_and_complete_ranked_sentences():
+    from pathlib import Path
+
+    from ragsearch.answer import answer, complete_sentences
+
+    html = Path("tests/fixtures/habr_article.html").read_text()
+
+    class Fetcher:
+        def get(self, url):
+            return httpx.Response(200, text=html)
+
+    text = article_text(Fetcher(), "https://example.org/article")
+    assert "данных\nДля дообучения" in text
+    assert "компании.\nВторой этап" in text
+    assert "лишнее меню" not in text
+    fragments = [
+        {"text": text, "position": 0},
+        {
+            "text": (
+                "Обучение модели на собственных данных требует проверки "
+                "качества и аккуратной разметки."
+            )
+        },
+    ]
+    result = answer("модели данные", fragments, {"модел": 2.0, "дан": 4.0})
+    assert "на наших GPU" not in result
+    assert "[1]" in result and "[2]" in result
+    assert all(8 <= len(sentence.split()) <= 60 for sentence in complete_sentences(fragments[0]))
+
+
+def test_answer_ranks_by_idf_and_avoids_duplicate_fragment():
+    from ragsearch.answer import answer
+
+    fragments = [
+        {
+            "text": "Первая модель изучает данные и собирает множество полезных примеров. "
+            "Редкий термин модель встречается в этом полном тестовом предложении."
+        },
+        {"text": "Вторая модель изучает общие данные и показывает правильный результат."},
+    ]
+    result = answer("редкий модель", fragments, {"редк": 10.0, "модел": 1.0})
+    assert result.startswith("Редкий термин")
+    assert result.count("[1]") == 1 and result.count("[2]") == 1
+
+
+def test_bm25_idf_weights_on_corpus(indexed):
+    import math
+
+    from ragsearch.bm25 import idf_weights
+
+    result = idf_weights(indexed, "apple")
+    assert result["appl"] == pytest.approx(math.log(1 + 0.5 / 2.5))
+
+
+def test_chunk_and_storage_preserve_blocks(indexed):
+    from ragsearch.chunking import chunks
+
+    text = (
+        "Первое предложение содержит достаточно слов для проверки правильного сохранения границ.\n"
+        "Второе предложение также содержит достаточно слов для проверки работы разбиения."
+    )
+    assert "\n" in list(chunks(text))[0]
+    document = {"url": "blocks", "title": "Blocks", "source": "rss", "text": text}
+    assert save(indexed, document) == "new"
+    assert "\n" in indexed.execute("SELECT text FROM documents WHERE url='blocks'").fetchone()[0]
+    document["text"] = text.replace("\n", " ")
+    assert save(indexed, document) == "changed"
+
+
+def test_sentences_reject_partial_short_and_overlong():
+    from ragsearch.answer import complete_sentences
+
+    short = "Слишком короткое полное предложение здесь."
+    long = "Очень " + "длинное " * 60 + "предложение."
+    complete = "Это достаточно длинное полное предложение содержит восемь или более слов."
+    text = (
+        "незавершённое начало подходит к концу предложения.\n"
+        + short
+        + "\n"
+        + long
+        + "\n"
+        + complete
+    )
+    assert list(complete_sentences({"text": text, "position": 1})) == [complete]
+
+
+def test_sentence_rejects_flowchart_list_glued_together():
+    from ragsearch.answer import complete_sentences
+
+    text = "Кандидаты → Оценка на тестовом наборе → Отбор лучших → Генерация новых кандидатов → …"
+    assert list(complete_sentences({"text": text})) == []

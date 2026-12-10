@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
+from ragsearch.bm25 import idf_weights
 from ragsearch.config import SearchOptions
 from ragsearch.llm import answer_with_fallback
 from ragsearch.retrieval import retrieve
@@ -76,8 +77,10 @@ def ask(options: Annotated[SearchOptions, Query()]):
     options.k = 5
     retrieved = retrieve(options)
     fragments = retrieved["results"]
+    with connect() as db:
+        weights = idf_weights(db, options.q)
     return {
-        "answer": answer_with_fallback(options.q, fragments),
+        "answer": answer_with_fallback(options.q, fragments, weights),
         "fragments": fragments,
         "mode_used": retrieved["mode_used"],
         "sources": [

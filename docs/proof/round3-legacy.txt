@@ -1,0 +1,25 @@
+Archived pages 1/21: changed
+Archived pages 2/21: changed
+Archived pages 3/21: changed
+Archived pages 4/21: changed
+Archived pages 5/21: changed
+Archived pages 6/21: changed
+Archived pages 7/21: changed
+Archived pages 8/21: changed
+Archived pages 9/21: changed
+Archived pages 10/21: changed
+Archived pages 11/21: changed
+Archived pages 12/21: changed
+Archived pages 13/21: changed
+Archived pages 14/21: changed
+Archived pages 15/21: changed
+Archived pages 16/21: changed
+Archived pages 17/21: changed
+Archived pages 18/21: changed
+Archived pages 19/21: changed
+Archived pages 20/21: changed
+Archived pages 21/21: changed
+Vector index: 32/62
+Vector index: 62/62
+{"changed": 21}
+exit: 0

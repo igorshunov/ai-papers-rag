@@ -21,6 +21,7 @@ def connect():
     CREATE TABLE IF NOT EXISTS postings(term TEXT, chunk_id INTEGER REFERENCES chunks(id)
         ON DELETE CASCADE, frequency INTEGER, PRIMARY KEY(term, chunk_id));
     CREATE INDEX IF NOT EXISTS postings_term ON postings(term);
+    CREATE INDEX IF NOT EXISTS postings_chunk ON postings(chunk_id);
     CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
     """)
     columns = {row[1] for row in db.execute("PRAGMA table_info(documents)")}
@@ -31,17 +32,19 @@ def connect():
 
 
 def save(db, doc):
-    text = " ".join(doc["text"].split())
+    text = "\n".join(line for raw in doc["text"].splitlines() if (line := " ".join(raw.split())))
     if not text:
         return "empty"
-    digest = hashlib.sha256(text.encode()).hexdigest()
-    old = db.execute("SELECT id, text_hash FROM documents WHERE url=?", (doc["url"],)).fetchone()
+    digest = hashlib.sha256(" ".join(text.split()).encode()).hexdigest()
+    old = db.execute(
+        "SELECT id, text_hash, text FROM documents WHERE url=?", (doc["url"],)
+    ).fetchone()
     duplicate = db.execute(
         "SELECT id FROM documents WHERE text_hash=? AND url<>?", (digest, doc["url"])
     ).fetchone()
     if duplicate:
         return "duplicate"
-    if old and old["text_hash"] == digest:
+    if old and old["text_hash"] == digest and old["text"] == text:
         if doc.get("feed_hash"):
             db.execute("UPDATE documents SET feed_hash=? WHERE id=?", (doc["feed_hash"], old["id"]))
             db.commit()

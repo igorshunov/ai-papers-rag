@@ -23,7 +23,7 @@ def generate(question, fragments, transport=None):
         return response.json()["choices"][0]["message"]["content"]
 
 
-def answer_with_fallback(question, fragments):
+def answer_with_fallback(question, fragments, weights=None):
     from ragsearch.answer import answer
 
     try:
@@ -33,5 +33,5 @@ def answer_with_fallback(question, fragments):
             if not citations or any(number < 1 or number > len(fragments) for number in citations):
                 raise ValueError("Invalid source citations")
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
-        return answer(question, fragments) + " (Генерация недоступна, показана выжимка.)"
-    return generated or answer(question, fragments)
+        return answer(question, fragments, weights) + " (Генерация недоступна, показана выжимка.)"
+    return generated or answer(question, fragments, weights)
