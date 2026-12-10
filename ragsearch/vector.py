@@ -115,3 +115,46 @@ def search_vector(db, query, k, filters):
     query_vector = next(iter(model.embed([query])))
     database_path = Path(db.execute("PRAGMA database_list").fetchone()[2])
     return nearest(rows, [row["vector"] for row in records], query_vector, k, database_path.parent)
+
+
+def title_vectors(db, model, titles):
+    import numpy as np
+
+    db.execute("""CREATE TABLE IF NOT EXISTS title_embeddings(
+        title TEXT NOT NULL, model TEXT NOT NULL, vector BLOB NOT NULL,
+        PRIMARY KEY(title, model))""")
+    stored = {}
+    for title in titles:
+        row = db.execute(
+            "SELECT vector FROM title_embeddings WHERE title=? AND model=?", (title, MODEL)
+        ).fetchone()
+        if row:
+            stored[title] = np.frombuffer(row[0], dtype=np.float32)
+    missing = [title for title in titles if title not in stored]
+    for title, vector in zip(missing, model.embed(missing), strict=True):
+        value = np.asarray(vector, dtype=np.float32)
+        stored[title] = value
+        db.execute(
+            "INSERT OR REPLACE INTO title_embeddings VALUES(?,?,?)", (title, MODEL, value.tobytes())
+        )
+    db.commit()
+    return stored
+
+
+def search_cross_language(db, query, filters):
+    import numpy as np
+
+    rows = search_vector(db, query, 50, filters)
+    unique = list({row["url"]: row for row in reversed(rows)}.values())[::-1]
+    if not unique:
+        return []
+    model = embedder()
+    vectors = title_vectors(db, model, list(dict.fromkeys(row["title"] for row in unique)))
+    query_vector = np.asarray(next(iter(model.embed([query]))), dtype=np.float32)
+    for row in unique:
+        title = vectors[row["title"]]
+        denom = float(np.linalg.norm(query_vector) * np.linalg.norm(title))
+        similarity = float(np.dot(query_vector, title) / denom) if denom else 0.0
+        row["content_score"] = row["score"]
+        row["score"] = 0.75 * row["score"] + 0.25 * similarity
+    return sorted(unique, key=lambda row: -row["score"])

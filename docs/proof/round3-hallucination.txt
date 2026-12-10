@@ -1,0 +1,12 @@
+Вопрос: обнаружение галлюцинаций больших языковых моделей фильтр языка: None режим: hybrid
+en arxiv 0.03279 HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models https://arxiv.org/abs/2611.40884
+en arxiv 0.032 FastDC: Efficient Execution of Hallucination Detection and Correction for Large Language Models https://arxiv.org/abs/2611.39311
+ru habr 0.03178 Промпты с точки зрения математики https://habr.com/ru/articles/1117688/
+ru habr 0.02553 Русский ModernBERT: предобучение и постобучение https://habr.com/ru/companies/ru_mts/articles/1112532/
+ru habr 0.01613 Расшифровка звонков и встреч на базе ИИ https://habr.com/ru/companies/itglobalcom/articles/1112780/
+Вопрос: обнаружение галлюцинаций больших языковых моделей фильтр языка: en режим: hybrid
+en arxiv 0.03279 HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models https://arxiv.org/abs/2611.40884
+en arxiv 0.032 FastDC: Efficient Execution of Hallucination Detection and Correction for Large Language Models https://arxiv.org/abs/2611.39311
+en arxiv 0.032 UnCommit: Unlearning Overcommitment to Reduce Hallucinations in Large Language Models https://arxiv.org/abs/2612.03002
+en arxiv 0.03077 Prompt-Induced Residual Trajectories: A Schema-Free Framework for Latent Dimension Discovery with Large Language Models https://arxiv.org/abs/2612.01493
+en arxiv 0.03033 Recursive Self-Improvement of Large Language Models: A Meta-Analysis https://arxiv.org/abs/2612.14864

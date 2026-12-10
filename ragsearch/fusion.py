@@ -6,8 +6,9 @@ def reciprocal_rank_fusion(lists, limit, constant=60):
     rows = {}
     for results in lists:
         for rank, row in enumerate(results, 1):
-            scores[row["id"]] += 1 / (constant + rank)
-            rows[row["id"]] = row
+            key = row.get("url", row["id"])
+            scores[key] += 1 / (constant + rank)
+            rows.setdefault(key, row)
     return [
         dict(rows[key], score=score)
         for key, score in sorted(scores.items(), key=lambda item: (-item[1], item[0]))[:limit]

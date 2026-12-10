@@ -3,23 +3,25 @@ import re
 from ragsearch.tokenize import tokens
 
 
+def valid_sentence(sentence, title):
+    if not sentence or not (sentence[0].isupper() or sentence[0].isdigit()):
+        return False
+    if title and sentence.rstrip(".!?…").casefold() == title:
+        return False
+    if re.search(r"[→←⇒⇨|]", sentence):
+        return False
+    return bool(re.search(r"[.!?…][»”\"']*$", sentence)) and 8 <= len(sentence.split()) <= 60
+
+
 def complete_sentences(fragment):
     parts = re.split(r"(?<=[.!?…])\s+|\n+", fragment["text"])
     if fragment.get("position", 0) > 0:
         parts = parts[1:]
+    title = fragment.get("title", "").strip().rstrip(".!?…").casefold()
     for sentence in parts:
         sentence = " ".join(sentence.split())
         sentence = re.sub(r"\s+([,.;:!?…])", r"\1", sentence)
-        if not sentence or not (sentence[0].isupper() or sentence[0].isdigit()):
-            continue
-        title = fragment.get("title", "").strip().rstrip(".!?…").casefold()
-        if title and sentence.rstrip(".!?…").casefold() == title:
-            continue
-        if re.search(r"[→←⇒⇨|]", sentence):
-            continue
-        if not re.search(r"[.!?…][»”\"']*$", sentence):
-            continue
-        if 8 <= len(sentence.split()) <= 60:
+        if valid_sentence(sentence, title):
             yield sentence
 
 

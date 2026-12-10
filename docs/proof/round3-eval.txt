@@ -1,0 +1,112 @@
+bm25: 1/30
+bm25: 2/30
+bm25: 3/30
+bm25: 4/30
+bm25: 5/30
+bm25: 6/30
+bm25: 7/30
+bm25: 8/30
+bm25: 9/30
+bm25: 10/30
+bm25: 11/30
+bm25: 12/30
+bm25: 13/30
+bm25: 14/30
+bm25: 15/30
+bm25: 16/30
+bm25: 17/30
+bm25: 18/30
+bm25: 19/30
+bm25: 20/30
+bm25: 21/30
+bm25: 22/30
+bm25: 23/30
+bm25: 24/30
+bm25: 25/30
+bm25: 26/30
+bm25: 27/30
+bm25: 28/30
+bm25: 29/30
+bm25: 30/30
+vector: 1/30
+vector: 2/30
+vector: 3/30
+vector: 4/30
+vector: 5/30
+vector: 6/30
+vector: 7/30
+vector: 8/30
+vector: 9/30
+vector: 10/30
+vector: 11/30
+vector: 12/30
+vector: 13/30
+vector: 14/30
+vector: 15/30
+vector: 16/30
+vector: 17/30
+vector: 18/30
+vector: 19/30
+vector: 20/30
+vector: 21/30
+vector: 22/30
+vector: 23/30
+vector: 24/30
+vector: 25/30
+vector: 26/30
+vector: 27/30
+vector: 28/30
+vector: 29/30
+vector: 30/30
+hybrid: 1/30
+hybrid: 2/30
+hybrid: 3/30
+hybrid: 4/30
+hybrid: 5/30
+hybrid: 6/30
+hybrid: 7/30
+hybrid: 8/30
+hybrid: 9/30
+hybrid: 10/30
+hybrid: 11/30
+hybrid: 12/30
+hybrid: 13/30
+hybrid: 14/30
+hybrid: 15/30
+hybrid: 16/30
+hybrid: 17/30
+hybrid: 18/30
+hybrid: 19/30
+hybrid: 20/30
+hybrid: 21/30
+hybrid: 22/30
+hybrid: 23/30
+hybrid: 24/30
+hybrid: 25/30
+hybrid: 26/30
+hybrid: 27/30
+hybrid: 28/30
+hybrid: 29/30
+hybrid: 30/30
+# Оценка поиска
+
+Вопросов: 30. Релевантность задана ссылками.
+
+| Режим | Группа | Recall@1 | Recall@3 | Recall@5 | MRR |
+|---|---|---:|---:|---:|---:|
+| bm25 | en_to_en | 0.700 | 0.800 | 0.900 | 0.787 |
+| bm25 | ru_to_ru | 0.800 | 0.900 | 0.900 | 0.840 |
+| bm25 | ru_to_en | 0.000 | 0.000 | 0.000 | 0.000 |
+| bm25 | all | 0.500 | 0.567 | 0.600 | 0.543 |
+| vector | en_to_en | 0.700 | 0.700 | 0.800 | 0.740 |
+| vector | ru_to_ru | 0.500 | 0.500 | 0.500 | 0.519 |
+| vector | ru_to_en | 0.400 | 0.500 | 0.500 | 0.464 |
+| vector | all | 0.533 | 0.567 | 0.600 | 0.574 |
+| hybrid | en_to_en | 0.900 | 0.900 | 1.000 | 0.920 |
+| hybrid | ru_to_ru | 0.600 | 0.600 | 0.900 | 0.667 |
+| hybrid | ru_to_en | 0.400 | 0.700 | 0.700 | 0.544 |
+| hybrid | all | 0.633 | 0.733 | 0.867 | 0.711 |
+
+MRR рассчитан по полному ранжированию BM25 и векторного поиска; гибрид использует RRF с третьим языковым списком и балансировкой результатов. Выборка мала; вопросы составлены по прочитанным документам корпуса.
+
+exit: 0
