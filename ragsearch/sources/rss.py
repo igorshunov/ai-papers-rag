@@ -1,3 +1,4 @@
+import hashlib
 import re
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -81,7 +82,8 @@ def article_text(fetch, url):
         return ""
 
 
-def feed_documents(fetch, config):
+def feed_documents(fetch, config, existing=None):
+    existing = existing if existing is not None else {}
     response = fetch.get(config["url"])
     entries = list(parse_feed(response.content))
     if config["source_kind"] == "lab_blog":
@@ -92,10 +94,16 @@ def feed_documents(fetch, config):
     for item in entries:
         if not item["url"] or not item["text"]:
             continue
-        if len(item["text"].split()) < 150:
+        item["url"] = re.sub(r"\?.*$", "", item["url"])
+        signature = "|".join([item["text"], item["published_at"] or "", *item["tags"]])
+        item["feed_hash"] = hashlib.sha256(signature.encode()).hexdigest()
+        cached = existing.get(item["url"])
+        if cached and cached[0] == item["feed_hash"]:
+            item["text"] = cached[1]
+        elif len(item["text"].split()) < 150:
             full = article_text(fetch, item["url"])
             if len(full.split()) > len(item["text"].split()):
                 item["text"] = full
-        item["url"] = re.sub(r"\?.*$", "", item["url"])
+        existing[item["url"]] = (item["feed_hash"], item["text"])
         item.update(source=config["url"], source_kind=config["source_kind"], lang=config["lang"])
         yield item

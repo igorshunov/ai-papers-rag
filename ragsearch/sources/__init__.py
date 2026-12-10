@@ -11,7 +11,7 @@ from ragsearch.sources.rss import feed_documents, parse_feed
 rss_documents = parse_feed
 
 
-def crawl(existing=()):
+def crawl(existing=None):
     with open("sources.toml", "rb") as file:
         config = tomllib.load(file)
     fetch = Fetcher()
@@ -22,7 +22,7 @@ def crawl(existing=()):
             print(f"arXiv error: {exc}", flush=True)
         for feed in config["feeds"]:
             try:
-                yield from feed_documents(fetch, feed)
+                yield from feed_documents(fetch, feed, existing)
             except (httpx.HTTPError, ElementTree.ParseError, ValueError) as exc:
                 print(f"Feed error {feed['url']}: {exc}", flush=True)
     finally:

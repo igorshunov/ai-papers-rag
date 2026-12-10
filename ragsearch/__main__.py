@@ -13,8 +13,11 @@ def refresh(resume=False):
     changed_ids = []
     per_source = Counter()
     try:
-        existing = {row[0] for row in db.execute("SELECT url FROM documents")} if resume else set()
-        stream = crawl(existing) if resume else crawl()
+        existing = {
+            row["url"]: (row["feed_hash"], row["text"])
+            for row in db.execute("SELECT url,feed_hash,text FROM documents")
+        }
+        stream = crawl(existing)
         for doc in stream:
             result = save(db, doc)
             counts[f"{doc.get('source_kind', doc['source'])}:{result}"] += 1

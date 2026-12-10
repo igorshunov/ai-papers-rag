@@ -24,7 +24,7 @@ def connect():
     CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
     """)
     columns = {row[1] for row in db.execute("PRAGMA table_info(documents)")}
-    for name in ("source_kind", "lang", "authors", "tags"):
+    for name in ("source_kind", "lang", "authors", "tags", "feed_hash"):
         if name not in columns:
             db.execute(f"ALTER TABLE documents ADD COLUMN {name} TEXT")
     return db
@@ -42,6 +42,9 @@ def save(db, doc):
     if duplicate:
         return "duplicate"
     if old and old["text_hash"] == digest:
+        if doc.get("feed_hash"):
+            db.execute("UPDATE documents SET feed_hash=? WHERE id=?", (doc["feed_hash"], old["id"]))
+            db.commit()
         return "unchanged"
     values = (
         doc["source"],
@@ -55,14 +58,15 @@ def save(db, doc):
         doc.get("lang"),
         json.dumps(doc.get("authors", []), ensure_ascii=False),
         json.dumps(doc.get("tags", []), ensure_ascii=False),
+        doc.get("feed_hash"),
     )
     db.execute(
         """INSERT INTO documents(source,title,url,text,published_at,text_hash,fetched_at,
-        source_kind,lang,authors,tags)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
+        source_kind,lang,authors,tags,feed_hash)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
         title=excluded.title,text=excluded.text,published_at=excluded.published_at,
         text_hash=excluded.text_hash,fetched_at=excluded.fetched_at,source_kind=excluded.source_kind,
-        lang=excluded.lang,authors=excluded.authors,tags=excluded.tags""",
+        lang=excluded.lang,authors=excluded.authors,tags=excluded.tags,feed_hash=excluded.feed_hash""",
         values,
     )
     db.commit()
