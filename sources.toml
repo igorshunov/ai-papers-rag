@@ -2,7 +2,7 @@
 api = "https://export.arxiv.org/api/query"
 search_query = "cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CV"
 days = 14
-limit = 4000
+limit = 12000
 
 [[feeds]]
 source_kind = "lab_blog"
