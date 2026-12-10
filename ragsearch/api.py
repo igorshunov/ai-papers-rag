@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from ragsearch.config import SearchOptions
 from ragsearch.llm import answer_with_fallback
@@ -80,3 +80,8 @@ def ask(options: Annotated[SearchOptions, Query()]):
 @app.get("/", response_class=HTMLResponse)
 def home():
     return Path("ragsearch/static/index.html").read_text(encoding="utf-8")
+
+
+@app.get("/style.css")
+def style():
+    return FileResponse("ragsearch/static/style.css", media_type="text/css")
