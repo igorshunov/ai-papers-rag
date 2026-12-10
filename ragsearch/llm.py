@@ -1,4 +1,5 @@
 import os
+import re
 
 import httpx
 
@@ -27,6 +28,10 @@ def answer_with_fallback(question, fragments):
 
     try:
         generated = generate(question, fragments) if fragments else None
+        if generated:
+            citations = [int(value) for value in re.findall(r"\[(\d+)\]", generated)]
+            if not citations or any(number < 1 or number > len(fragments) for number in citations):
+                raise ValueError("Invalid source citations")
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         return answer(question, fragments) + " (Генерация недоступна, показана выжимка.)"
     return generated or answer(question, fragments)

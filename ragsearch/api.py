@@ -42,6 +42,16 @@ def stats():
                     "SELECT source_kind,count(*) FROM documents GROUP BY source_kind"
                 ).fetchall()
             ),
+            "arxiv_date_range": dict(
+                zip(
+                    ("from", "to"),
+                    db.execute(
+                        "SELECT min(published_at),max(published_at) FROM documents "
+                        "WHERE source_kind='arxiv'"
+                    ).fetchone(),
+                    strict=True,
+                )
+            ),
             "modes": available,
             "vector": "доступен" if "vector" in available else "недоступен",
         }

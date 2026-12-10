@@ -139,9 +139,9 @@ def test_incremental_reindex(db):
 
 
 def test_refresh_only_indexes_changes(db, monkeypatch, capsys):
-    from ragsearch.__main__ import refresh
+    from ragsearch.cli import refresh
 
-    monkeypatch.setattr("ragsearch.__main__.crawl", lambda existing=None: iter([doc()]))
+    monkeypatch.setattr("ragsearch.cli.crawl", lambda existing=None: iter([doc()]))
     refresh()
     first_id = db.execute("SELECT id FROM chunks").fetchone()[0]
     refresh()

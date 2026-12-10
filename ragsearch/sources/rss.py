@@ -82,30 +82,38 @@ def article_text(fetch, url):
         return ""
 
 
+def enrich_article(fetch, item, existing):
+    item["url"] = re.sub(r"\?.*$", "", item["url"])
+    signature = "|".join([item["text"], item["published_at"] or "", *item["tags"]])
+    item["feed_hash"] = hashlib.sha256(signature.encode()).hexdigest()
+    cached = existing.get(item["url"])
+    if cached and cached[0] == item["feed_hash"]:
+        item["text"] = cached[1]
+    elif len(item["text"].split()) < 150:
+        full = article_text(fetch, item["url"])
+        if len(full.split()) > len(item["text"].split()):
+            item["text"] = full
+    existing[item["url"]] = (item["feed_hash"], item["text"])
+    return item
+
+
 def feed_documents(fetch, config, existing=None):
     existing = existing if existing is not None else {}
     response = fetch.get(config["url"])
     entries = list(parse_feed(response.content))
     if config["source_kind"] == "lab_blog":
         cutoff = (datetime.now(UTC) - timedelta(days=366)).date().isoformat()
-        entries = [
-            item for item in entries if item["published_at"] and item["published_at"] >= cutoff
-        ][:60]
+        entries = sorted(
+            (item for item in entries if item["published_at"] and item["published_at"] >= cutoff),
+            key=lambda item: item["published_at"],
+            reverse=True,
+        )[:60]
     for item in entries:
         if not item["url"]:
             continue
-        item["url"] = re.sub(r"\?.*$", "", item["url"])
-        signature = "|".join([item["text"], item["published_at"] or "", *item["tags"]])
-        item["feed_hash"] = hashlib.sha256(signature.encode()).hexdigest()
-        cached = existing.get(item["url"])
-        if cached and cached[0] == item["feed_hash"]:
-            item["text"] = cached[1]
-        elif len(item["text"].split()) < 150:
-            full = article_text(fetch, item["url"])
-            if len(full.split()) > len(item["text"].split()):
-                item["text"] = full
-        if not item["text"]:
-            continue
-        existing[item["url"]] = (item["feed_hash"], item["text"])
-        item.update(source=config["url"], source_kind=config["source_kind"], lang=config["lang"])
-        yield item
+        item = enrich_article(fetch, item, existing)
+        if item["text"]:
+            item.update(
+                source=config["url"], source_kind=config["source_kind"], lang=config["lang"]
+            )
+            yield item

@@ -198,3 +198,9 @@ def test_feed_without_description_fetches_article():
 
     config = {"url": "https://example.org/feed", "source_kind": "lab_blog", "lang": "en"}
     assert list(feed_documents(Fetcher(), config))[0]["text"] == "Full article text"
+
+
+def test_llm_invalid_citation_falls_back(monkeypatch):
+    monkeypatch.setattr("ragsearch.llm.generate", lambda question, fragments: "No citation")
+    result = answer_with_fallback("apple", [{"text": "apple result."}])
+    assert "apple result" in result and "недоступна" in result
