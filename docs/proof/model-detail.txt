@@ -1,0 +1,2 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:03<00:14,  3.67s/it]Fetching 5 files:  40%|████      | 2/5 [00:03<00:04,  1.66s/it]Fetching 5 files:  60%|██████    | 3/5 [00:04<00:01,  1.02it/s]Fetching 5 files:  80%|████████  | 4/5 [00:18<00:06,  6.30s/it]Fetching 5 files: 100%|██████████| 5/5 [04:05<00:00, 86.01s/it]Fetching 5 files: 100%|██████████| 5/5 [04:05<00:00, 49.18s/it]
+dimensions: 384

@@ -6,9 +6,11 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
+from ragsearch.fusion import reciprocal_rank_fusion
 from ragsearch.llm import generate
 from ragsearch.search import answer, search
 from ragsearch.storage import connect
+from ragsearch.vector import modes, search_vector
 
 app = FastAPI(title="rag-search")
 
@@ -35,8 +37,8 @@ def stats():
             "sources": dict(
                 db.execute("SELECT source,count(*) FROM documents GROUP BY source").fetchall()
             ),
-            "modes": ["bm25"],
-            "vector": "недоступен",
+            "modes": modes(),
+            "vector": "доступен" if "vector" in modes() else "недоступен",
         }
 
 
@@ -45,17 +47,26 @@ def retrieve(q, k, mode, source, date_from, date_to):
         raise HTTPException(422, "Введите непустой запрос.")
     if date_from and date_to and date_from > date_to:
         raise HTTPException(422, "Начальная дата позже конечной.")
-    if mode != "bm25":
-        raise HTTPException(503, "Векторный поиск пока недоступен.")
+    available = modes() if mode != "bm25" else ["bm25"]
+    mode_used = mode if mode in available else "bm25"
     with connect() as db:
-        return search(
+        filters = dict(source=source, date_from=date_from, date_to=date_to)
+        lexical = search(
             db,
             q,
-            k,
+            max(k, 50) if mode_used == "hybrid" else k,
             source,
             str(date_from) if date_from else None,
             str(date_to) if date_to else None,
         )
+        if mode_used == "bm25":
+            return {"mode_used": mode_used, "results": lexical}
+        try:
+            vector = search_vector(db, q, max(k, 50) if mode_used == "hybrid" else k, filters)
+            rows = vector if mode_used == "vector" else reciprocal_rank_fusion([lexical, vector], k)
+            return {"mode_used": mode_used, "results": rows}
+        except Exception:
+            return {"mode_used": "bm25", "results": lexical[:k]}
 
 
 @app.get("/search")
@@ -78,10 +89,12 @@ def ask(
     date_from: date | None = None,
     date_to: date | None = None,
 ):
-    fragments = retrieve(q, 5, mode, source, date_from, date_to)
+    retrieved = retrieve(q, 5, mode, source, date_from, date_to)
+    fragments = retrieved["results"]
     return {
         "answer": (generate(q, fragments) if fragments else None) or answer(q, fragments),
         "fragments": fragments,
+        "mode_used": retrieved["mode_used"],
         "sources": [{"title": f["title"], "url": f["url"]} for f in fragments],
     }
 

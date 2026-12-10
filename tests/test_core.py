@@ -103,7 +103,7 @@ def test_endpoints(db):
     assert client.get("/healthz").json() == {"status": "ok"}
     assert client.get("/").status_code == 200
     assert client.get("/stats").json()["documents"] == 1
-    assert len(client.get("/search", params={"q": "поисковая"}).json()) == 1
+    assert len(client.get("/search", params={"q": "поисковая"}).json()["results"]) == 1
     result = client.get("/ask", params={"q": "поисковая"}).json()
     assert result["sources"][0]["url"] == "https://example.org/1"
 

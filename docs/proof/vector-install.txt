@@ -1,0 +1,27 @@
+Resolved 49 packages in 3ms
+   Building hnswlib==0.8.0
+Downloading onnxruntime (21.5MiB)
+      Built hnswlib==0.8.0
+ Downloaded onnxruntime
+Prepared 7 packages in 15.37s
+Installed 20 packages in 45ms
+ + charset-normalizer==3.5.3
+ + fastembed==0.9.1
+ + filelock==4.4.2
+ + flatbuffers==25.12.19
+ + fsspec==2026.9.0
+ + hf-xet==1.8.2
+ + hnswlib==0.8.0
+ + huggingface-hub==1.33.0
+ + loguru==0.7.3
+ + mmh3==5.3.2
+ + numpy==2.5.5
+ + onnxruntime==1.32.0
+ + pillow==13.0.0
+ + protobuf==7.37.0
+ + py-rust-stemmers==0.1.8
+ + pyyaml==6.0.4
+ + requests==2.34.2
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + urllib3==2.8.0
