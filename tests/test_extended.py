@@ -179,3 +179,22 @@ def test_llm_http_failure_falls_back(monkeypatch):
 def test_options_export_filters():
     options = SearchOptions(q="AI", lang="en", source_kind="arxiv")
     assert json.loads(json.dumps(options.filters())) == {"lang": "en", "source_kind": "arxiv"}
+
+
+def test_feed_without_description_fetches_article():
+    from ragsearch.sources.rss import feed_documents
+
+    recent = datetime.now(UTC).strftime("%a, %d %b %Y %H:%M:%S GMT")
+    feed = (
+        f"<rss><channel><item><title>A</title><link>https://example.org/a</link>"
+        f"<pubDate>{recent}</pubDate></item></channel></rss>"
+    )
+
+    class Fetcher:
+        def get(self, url):
+            if url.endswith("feed"):
+                return httpx.Response(200, text=feed)
+            return httpx.Response(200, text="<article>Full article text</article>")
+
+    config = {"url": "https://example.org/feed", "source_kind": "lab_blog", "lang": "en"}
+    assert list(feed_documents(Fetcher(), config))[0]["text"] == "Full article text"

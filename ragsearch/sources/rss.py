@@ -92,7 +92,7 @@ def feed_documents(fetch, config, existing=None):
             item for item in entries if item["published_at"] and item["published_at"] >= cutoff
         ][:60]
     for item in entries:
-        if not item["url"] or not item["text"]:
+        if not item["url"]:
             continue
         item["url"] = re.sub(r"\?.*$", "", item["url"])
         signature = "|".join([item["text"], item["published_at"] or "", *item["tags"]])
@@ -104,6 +104,8 @@ def feed_documents(fetch, config, existing=None):
             full = article_text(fetch, item["url"])
             if len(full.split()) > len(item["text"].split()):
                 item["text"] = full
+        if not item["text"]:
+            continue
         existing[item["url"]] = (item["feed_hash"], item["text"])
         item.update(source=config["url"], source_kind=config["source_kind"], lang=config["lang"])
         yield item
