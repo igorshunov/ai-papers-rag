@@ -204,3 +204,39 @@ def test_llm_invalid_citation_falls_back(monkeypatch):
     monkeypatch.setattr("ragsearch.llm.generate", lambda question, fragments: "No citation")
     result = answer_with_fallback("apple", [{"text": "apple result."}])
     assert "apple result" in result and "недоступна" in result
+
+
+def test_cross_language_answer_quotes_source_when_no_terms_match():
+    from ragsearch.answer import answer
+
+    fragments = [
+        {"text": "A short title. A long scientific abstract with useful information about models."}
+    ]
+    result = answer("русский вопрос", fragments)
+    assert "scientific abstract" in result and "[1]" in result
+    assert "не найдены" not in result
+
+
+def test_llm_transport_error_falls_back(monkeypatch):
+    for key, value in [
+        ("LLM_BASE_URL", "https://example.org"),
+        ("LLM_API_KEY", "fake"),
+        ("LLM_MODEL", "fake"),
+    ]:
+        monkeypatch.setenv(key, value)
+    real_client = httpx.Client
+
+    def fail(request):
+        raise httpx.ConnectError("offline", request=request)
+
+    monkeypatch.setattr(
+        "ragsearch.llm.httpx.Client",
+        lambda **kwargs: real_client(transport=httpx.MockTransport(fail)),
+    )
+    result = answer_with_fallback("apple", [{"text": "apple result."}])
+    assert "apple result" in result and "недоступна" in result
+
+
+def test_stylesheet_endpoint(indexed):
+    response = TestClient(app).get("/style.css")
+    assert response.status_code == 200 and "text/css" in response.headers["content-type"]
