@@ -28,7 +28,11 @@ def rss_documents(content):
 
 class Fetcher:
     def __init__(self):
-        self.client = httpx.Client(headers={"User-Agent": "rag-search-study/1.0 (educational retrieval)"}, timeout=20, follow_redirects=True)
+        self.client = httpx.Client(
+            headers={"User-Agent": "rag-search-study/1.0 (educational retrieval)"},
+            timeout=20,
+            follow_redirects=True,
+        )
         self.last = 0.0
 
     def get(self, url, **kwargs):
@@ -56,7 +60,14 @@ def crawl_wiki(fetch, config):
         seen_categories.add(category)
         continuation = {}
         while True:
-            params = dict(action="query", list="categorymembers", cmtitle=category, cmlimit="max", format="json", **continuation)
+            params = dict(
+                action="query",
+                list="categorymembers",
+                cmtitle=category,
+                cmlimit="max",
+                format="json",
+                **continuation,
+            )
             result = fetch.get(api, params=params).json()
             for member in result.get("query", {}).get("categorymembers", []):
                 if member["ns"] == 0:
@@ -70,14 +81,26 @@ def crawl_wiki(fetch, config):
             continuation = result["continue"]
     ids = list(pageids)
     for start in range(0, len(ids), 20):
-        params = dict(action="query", prop="extracts|info|revisions", inprop="url", rvprop="timestamp", explaintext=1,
-                      pageids="|".join(map(str, ids[start:start + 20])), format="json")
+        params = dict(
+            action="query",
+            prop="extracts|info|revisions",
+            inprop="url",
+            rvprop="timestamp",
+            explaintext=1,
+            pageids="|".join(map(str, ids[start : start + 20])),
+            format="json",
+        )
         pages = fetch.get(api, params=params).json()["query"]["pages"]
         for page in pages.values():
             if page.get("extract") and page.get("fullurl"):
                 revs = page.get("revisions", [])
-                yield dict(source="wikipedia", title=page["title"], url=page["fullurl"], text=page["extract"],
-                           published_at=revs[0]["timestamp"][:10] if revs else None)
+                yield dict(
+                    source="wikipedia",
+                    title=page["title"],
+                    url=page["fullurl"],
+                    text=page["extract"],
+                    published_at=revs[0]["timestamp"][:10] if revs else None,
+                )
 
 
 def crawl():

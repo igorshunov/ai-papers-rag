@@ -31,16 +31,28 @@ def save(db, doc):
         return "empty"
     digest = hashlib.sha256(text.encode()).hexdigest()
     old = db.execute("SELECT id, text_hash FROM documents WHERE url=?", (doc["url"],)).fetchone()
-    duplicate = db.execute("SELECT id FROM documents WHERE text_hash=? AND url<>?", (digest, doc["url"])).fetchone()
+    duplicate = db.execute(
+        "SELECT id FROM documents WHERE text_hash=? AND url<>?", (digest, doc["url"])
+    ).fetchone()
     if duplicate:
         return "duplicate"
     if old and old["text_hash"] == digest:
         return "unchanged"
-    values = (doc["source"], doc["title"], doc["url"], text, doc.get("published_at"), digest,
-              datetime.now(UTC).isoformat())
-    db.execute("""INSERT INTO documents(source,title,url,text,published_at,text_hash,fetched_at)
+    values = (
+        doc["source"],
+        doc["title"],
+        doc["url"],
+        text,
+        doc.get("published_at"),
+        digest,
+        datetime.now(UTC).isoformat(),
+    )
+    db.execute(
+        """INSERT INTO documents(source,title,url,text,published_at,text_hash,fetched_at)
         VALUES(?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
         title=excluded.title,text=excluded.text,published_at=excluded.published_at,
-        text_hash=excluded.text_hash,fetched_at=excluded.fetched_at""", values)
+        text_hash=excluded.text_hash,fetched_at=excluded.fetched_at""",
+        values,
+    )
     db.commit()
     return "changed" if old else "new"
