@@ -1,25 +1,30 @@
-{"question": "Как создать карту туристических штампов с помощью SQLite и OpenCV?", "urls": ["https://habr.com/ru/articles/1118410/?utm_campaign=1118410&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Что нового в видеоредакторе OpenShot?", "urls": ["https://habr.com/ru/articles/1117890/?utm_campaign=1117890&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как Spark выполняет параллельную обработку данных?", "urls": ["https://habr.com/ru/articles/1118058/?utm_campaign=1118058&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как языковые модели создавали ботов для StarCraft II?", "urls": ["https://habr.com/ru/articles/1117984/?utm_campaign=1117984&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как отслеживать перемещения комплектующих с помощью GLPI?", "urls": ["https://habr.com/ru/companies/t2/articles/1117560/?utm_campaign=1117560&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Что показал эксперимент с сортировкой пузырьком?", "urls": ["https://habr.com/ru/articles/1117904/?utm_campaign=1117904&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как устроена локальная операционная система с нейросетями?", "urls": ["https://habr.com/ru/articles/1117872/?utm_campaign=1117872&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как проверить логический вывод маленького трансформера?", "urls": ["https://habr.com/ru/companies/selectel/articles/1114742/?utm_campaign=1114742&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как вручную добавлять нейроны в трансформер?", "urls": ["https://habr.com/ru/articles/1115994/?utm_campaign=1115994&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как использовать метод Денавита Хартенберга для манипулятора?", "urls": ["https://habr.com/ru/articles/1117774/?utm_campaign=1117774&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как запустить большую языковую модель на одной видеокарте?", "urls": ["https://habr.com/ru/articles/1117660/?utm_campaign=1117660&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как создать клиент мессенджера MAX для Windows?", "urls": ["https://habr.com/ru/articles/1117704/?utm_campaign=1117704&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Какой опыт обучения полётам на самолёте Cessna?", "urls": ["https://habr.com/ru/articles/1117710/?utm_campaign=1117710&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Что такое ИИ-агент и когда он не нужен?", "urls": ["https://habr.com/ru/articles/1117606/?utm_campaign=1117606&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как определять язык крымскотатарского словаря?", "urls": ["https://habr.com/ru/articles/1117594/?utm_campaign=1117594&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как спроектировать кластер для языковой модели с большой нагрузкой?", "urls": ["https://habr.com/ru/companies/cloud_ru/articles/1117354/?utm_campaign=1117354&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Что такое самодостаточный репозиторий проекта?", "urls": ["https://habr.com/ru/companies/piter/articles/1117520/?utm_campaign=1117520&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Может ли компания работать с одним техническим директором и сотнями агентов?", "urls": ["https://habr.com/ru/articles/1117364/?utm_campaign=1117364&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как работает память агента за пределами контекстного окна?", "urls": ["https://habr.com/ru/articles/1117344/?utm_campaign=1117344&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как форматировать JSON без изменения данных?", "urls": ["https://habr.com/ru/articles/1117274/?utm_campaign=1117274&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как автоматизировать проверку карточек для устного счёта?", "urls": ["https://habr.com/ru/articles/1114220/?utm_campaign=1114220&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как организован конвейер разведки на n8n?", "urls": ["https://habr.com/ru/articles/1117088/?utm_campaign=1117088&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как оценить качество бенчмарка языковой модели?", "urls": ["https://habr.com/ru/articles/1117044/?utm_campaign=1117044&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Как предотвратить двойное бронирование в PostgreSQL?", "urls": ["https://habr.com/ru/articles/1117030/?utm_campaign=1117030&utm_source=habrahabr&utm_medium=rss"]}
-{"question": "Можно ли заработать на новостях с помощью искусственного интеллекта?", "urls": ["https://habr.com/ru/companies/finam_broker/articles/1116024/?utm_campaign=1116024&utm_source=habrahabr&utm_medium=rss"]}
+{"group": "en_to_en", "question": "How can contrastive distillation use a less capable teacher?", "urls": ["https://arxiv.org/abs/2612.15491"]}
+{"group": "en_to_en", "question": "How can streaming video systems respond promptly to events?", "urls": ["https://arxiv.org/abs/2612.15490"]}
+{"group": "en_to_en", "question": "How can personal AI agents write contextualized visual memories?", "urls": ["https://arxiv.org/abs/2612.15489"]}
+{"group": "en_to_en", "question": "How can autonomous research agents be evaluated on code optimization?", "urls": ["https://arxiv.org/abs/2612.15488"]}
+{"group": "en_to_en", "question": "How can Blender programs reconstruct a room from photos?", "urls": ["https://arxiv.org/abs/2612.15487"]}
+{"group": "en_to_en", "question": "How can fine geometric detail be recovered in 4D reconstruction?", "urls": ["https://arxiv.org/abs/2612.15486"]}
+{"group": "en_to_en", "question": "How can 3D reconstruction remove transient occluding objects?", "urls": ["https://arxiv.org/abs/2612.15485"]}
+{"group": "en_to_en", "question": "How do personal agents reason over long-horizon visual data?", "urls": ["https://arxiv.org/abs/2612.15482"]}
+{"group": "en_to_en", "question": "How can energy use of closed model inference be estimated?", "urls": ["https://arxiv.org/abs/2612.15475"]}
+{"group": "en_to_en", "question": "How can reinforcement learning train robots to use vision-language models?", "urls": ["https://arxiv.org/abs/2612.15470"]}
+{"group": "ru_to_ru", "question": "Как построить ИИ-агента аналитика для запросов к банковским данным?", "urls": ["https://habr.com/ru/companies/alfa/articles/1117868/"]}
+{"group": "ru_to_ru", "question": "Как работает ассистент DevOps в системе NKT?", "urls": ["https://habr.com/ru/companies/autocod/articles/1118414/"]}
+{"group": "ru_to_ru", "question": "Как запустить Qwen4 на видеокарте RTX 3080 с llama.cpp?", "urls": ["https://habr.com/ru/articles/1118458/"]}
+{"group": "ru_to_ru", "question": "Как устроен агент Pocket Koan для Android?", "urls": ["https://habr.com/ru/articles/1118456/"]}
+{"group": "ru_to_ru", "question": "Что предсказывает Universal Brain Model по мозговым данным?", "urls": ["https://habr.com/ru/companies/selectel/articles/1118136/"]}
+{"group": "ru_to_ru", "question": "Как использовать ИИ в таск-менеджере через MCP и API?", "urls": ["https://habr.com/ru/companies/leadertask/articles/1118446/"]}
+{"group": "ru_to_ru", "question": "Как контролировать вызовы MCP агентами в Kubernetes?", "urls": ["https://habr.com/ru/companies/vk/articles/1118292/"]}
+{"group": "ru_to_ru", "question": "Какие обновления получили Token Factory и агент aish?", "urls": ["https://habr.com/ru/companies/selectel/articles/1118394/"]}
+{"group": "ru_to_ru", "question": "Как уменьшить стоимость разработки с помощью ИИ-агентов?", "urls": ["https://habr.com/ru/companies/korus_consulting/articles/1118390/"]}
+{"group": "ru_to_ru", "question": "Как расширить возможности российского AI App Builder?", "urls": ["https://habr.com/ru/companies/amvera/articles/1118388/"]}
+{"group": "ru_to_en", "question": "Как прогнозируют наводнения на местных реках?", "urls": ["https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/"]}
+{"group": "ru_to_en", "question": "Как обучать модели рассуждать без размеченных цепочек рассуждений?", "urls": ["https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"]}
+{"group": "ru_to_en", "question": "Какая открытая модель предназначена для медицинского искусственного интеллекта?", "urls": ["https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"]}
+{"group": "ru_to_en", "question": "Как модель помогает оценивать климатические риски?", "urls": ["https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/"]}
+{"group": "ru_to_en", "question": "Как оценивать социальные рассуждения языковых ассистентов?", "urls": ["https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/"]}
+{"group": "ru_to_en", "question": "Как улучшить остаточные связи в трансформерах?", "urls": ["https://research.google/blog/supercharging-transformer-residual-connections/"]}
+{"group": "ru_to_en", "question": "Как ассистент звонит компаниям от имени пользователя?", "urls": ["https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/"]}
+{"group": "ru_to_en", "question": "В какой игре квантовый компьютер получает преимущество?", "urls": ["https://research.google/blog/a-game-you-cannot-win-unless-you-have-a-quantum-computer/"]}
+{"group": "ru_to_en", "question": "Как многоагентная система помогает научным исследованиям?", "urls": ["https://research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/"]}
+{"group": "ru_to_en", "question": "Как носимые датчики помогают оценивать сердечно-сосудистые риски?", "urls": ["https://research.google/blog/using-wearables-to-enable-cardiovascular-kidney-metabolic-ckm-risk-profiling-for-personalized-coaching/"]}

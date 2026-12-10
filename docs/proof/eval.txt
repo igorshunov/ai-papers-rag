@@ -1,10 +1,139 @@
+bm25: 1/30
+bm25: 2/30
+bm25: 3/30
+bm25: 4/30
+bm25: 5/30
+bm25: 6/30
+bm25: 7/30
+bm25: 8/30
+bm25: 9/30
+bm25: 10/30
+bm25: 11/30
+bm25: 12/30
+bm25: 13/30
+bm25: 14/30
+bm25: 15/30
+bm25: 16/30
+bm25: 17/30
+bm25: 18/30
+bm25: 19/30
+bm25: 20/30
+bm25: 21/30
+bm25: 22/30
+bm25: 23/30
+bm25: 24/30
+bm25: 25/30
+bm25: 26/30
+bm25: 27/30
+bm25: 28/30
+bm25: 29/30
+bm25: 30/30
+Vector index: 32/844
+Vector index: 64/844
+Vector index: 96/844
+Vector index: 128/844
+Vector index: 160/844
+Vector index: 192/844
+Vector index: 224/844
+Vector index: 256/844
+Vector index: 288/844
+Vector index: 320/844
+Vector index: 352/844
+Vector index: 384/844
+Vector index: 416/844
+Vector index: 448/844
+Vector index: 480/844
+Vector index: 512/844
+Vector index: 544/844
+Vector index: 576/844
+Vector index: 608/844
+Vector index: 640/844
+Vector index: 672/844
+Vector index: 704/844
+Vector index: 736/844
+Vector index: 768/844
+Vector index: 800/844
+Vector index: 832/844
+Vector index: 844/844
+vector: 1/30
+vector: 2/30
+vector: 3/30
+vector: 4/30
+vector: 5/30
+vector: 6/30
+vector: 7/30
+vector: 8/30
+vector: 9/30
+vector: 10/30
+vector: 11/30
+vector: 12/30
+vector: 13/30
+vector: 14/30
+vector: 15/30
+vector: 16/30
+vector: 17/30
+vector: 18/30
+vector: 19/30
+vector: 20/30
+vector: 21/30
+vector: 22/30
+vector: 23/30
+vector: 24/30
+vector: 25/30
+vector: 26/30
+vector: 27/30
+vector: 28/30
+vector: 29/30
+vector: 30/30
+hybrid: 1/30
+hybrid: 2/30
+hybrid: 3/30
+hybrid: 4/30
+hybrid: 5/30
+hybrid: 6/30
+hybrid: 7/30
+hybrid: 8/30
+hybrid: 9/30
+hybrid: 10/30
+hybrid: 11/30
+hybrid: 12/30
+hybrid: 13/30
+hybrid: 14/30
+hybrid: 15/30
+hybrid: 16/30
+hybrid: 17/30
+hybrid: 18/30
+hybrid: 19/30
+hybrid: 20/30
+hybrid: 21/30
+hybrid: 22/30
+hybrid: 23/30
+hybrid: 24/30
+hybrid: 25/30
+hybrid: 26/30
+hybrid: 27/30
+hybrid: 28/30
+hybrid: 29/30
+hybrid: 30/30
 # Оценка поиска
 
-Вопросов: 25. Релевантность задана ссылками.
+Вопросов: 30. Релевантность задана ссылками.
 
-| Режим | Recall@1 | Recall@3 | Recall@5 | MRR@5 |
-|---|---:|---:|---:|---:|
-| BM25 | 0.880 | 0.880 | 0.960 | 0.896 |
+| Режим | Группа | Recall@1 | Recall@3 | Recall@5 | MRR@5 |
+|---|---|---:|---:|---:|---:|
+| bm25 | en_to_en | 0.800 | 0.900 | 1.000 | 0.858 |
+| bm25 | ru_to_ru | 1.000 | 1.000 | 1.000 | 1.000 |
+| bm25 | ru_to_en | 0.000 | 0.000 | 0.000 | 0.000 |
+| bm25 | all | 0.600 | 0.633 | 0.667 | 0.619 |
+| vector | en_to_en | 0.800 | 0.800 | 0.900 | 0.825 |
+| vector | ru_to_ru | 0.500 | 0.700 | 0.700 | 0.567 |
+| vector | ru_to_en | 0.400 | 0.500 | 0.500 | 0.433 |
+| vector | all | 0.567 | 0.667 | 0.700 | 0.608 |
+| hybrid | en_to_en | 1.000 | 1.000 | 1.000 | 1.000 |
+| hybrid | ru_to_ru | 0.800 | 0.800 | 0.900 | 0.820 |
+| hybrid | ru_to_en | 0.100 | 0.300 | 0.400 | 0.192 |
+| hybrid | all | 0.633 | 0.700 | 0.767 | 0.671 |
 
-Векторный и гибридный поиск недоступны.
+Выборка мала; вопросы составлены по прочитанным документам корпуса.
 
+exit: 0

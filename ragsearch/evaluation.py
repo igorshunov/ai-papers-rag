@@ -1,33 +1,54 @@
 import json
 from pathlib import Path
 
-from ragsearch.search import search
-from ragsearch.storage import connect
+from ragsearch.config import SearchOptions
+from ragsearch.retrieval import retrieve
+from ragsearch.vector import modes
+
+
+def rank_question(item, mode):
+    result = retrieve(SearchOptions(q=item["question"], k=5, mode=mode))
+    if result["mode_used"] != mode:
+        raise RuntimeError(f"Requested {mode}, used {result['mode_used']}")
+    return next(
+        (i for i, row in enumerate(result["results"], 1) if row["url"] in item["urls"]), None
+    )
+
+
+def metrics(ranks):
+    return [
+        sum(rank is not None and rank <= k for rank in ranks) / len(ranks) for k in (1, 3, 5)
+    ] + [sum(1 / rank for rank in ranks if rank) / len(ranks)]
 
 
 def evaluate():
     questions = [
         json.loads(line) for line in Path("eval/questions.jsonl").read_text().splitlines() if line
     ]
-    totals = {1: 0, 3: 0, 5: 0}
-    reciprocal = 0.0
-    with connect() as db:
-        for item in questions:
-            results = search(db, item["question"], 5)
-            rank = next((i for i, row in enumerate(results, 1) if row["url"] in item["urls"]), None)
-            if rank:
-                reciprocal += 1 / rank
-                for k in totals:
-                    totals[k] += rank <= k
-    n = len(questions)
-    if not n:
+    if not questions:
         raise ValueError("No evaluation questions")
-    report = "# Оценка поиска\n\n" + f"Вопросов: {n}. Релевантность задана ссылками.\n\n"
-    report += "| Режим | Recall@1 | Recall@3 | Recall@5 | MRR@5 |\n|---|---:|---:|---:|---:|\n"
-    report += (
-        f"| BM25 | {totals[1] / n:.3f} | {totals[3] / n:.3f} | "
-        f"{totals[5] / n:.3f} | {reciprocal / n:.3f} |\n"
-    )
-    report += "\nВекторный и гибридный поиск недоступны.\n"
+    report = "# Оценка поиска\n\n"
+    report += f"Вопросов: {len(questions)}. Релевантность задана ссылками.\n\n"
+    report += "| Режим | Группа | Recall@1 | Recall@3 | Recall@5 | MRR@5 |\n"
+    report += "|---|---|---:|---:|---:|---:|\n"
+    groups = ["en_to_en", "ru_to_ru", "ru_to_en", "all"]
+    for mode in modes():
+        ranks = []
+        for number, item in enumerate(questions, 1):
+            ranks.append(rank_question(item, mode))
+            print(f"{mode}: {number}/{len(questions)}", flush=True)
+        for group in groups:
+            selected = [
+                rank
+                for item, rank in zip(questions, ranks, strict=True)
+                if group == "all" or item["group"] == group
+            ]
+            if selected:
+                report += (
+                    f"| {mode} | {group} | "
+                    + " | ".join(f"{v:.3f}" for v in metrics(selected))
+                    + " |\n"
+                )
+    report += "\nВыборка мала; вопросы составлены по прочитанным документам корпуса.\n"
     Path("eval/report.md").write_text(report)
     print(report)
