@@ -1,0 +1,4 @@
+$ curl -s http://127.0.0.1:8000/healthz
+{"status":"ok"}
+$ curl -s http://127.0.0.1:8000/stats | python3 -c "..."
+{"documents": 4357, "chunks": 5986, "source_kinds": {"arxiv": 3999, "habr": 109, "lab_blog": 249}, "modes": ["bm25", "vector", "hybrid"]}

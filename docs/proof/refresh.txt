@@ -1,0 +1,1033 @@
+First refresh
+arXiv offset 0: 200 papers
+Processed 20 documents
+Processed 40 documents
+Processed 60 documents
+Processed 80 documents
+Processed 100 documents
+Processed 120 documents
+Processed 140 documents
+Processed 160 documents
+Processed 180 documents
+Processed 200 documents
+arXiv offset 200: 200 papers
+Processed 220 documents
+Processed 240 documents
+Processed 260 documents
+Processed 280 documents
+Processed 300 documents
+Processed 320 documents
+Processed 340 documents
+Processed 360 documents
+Processed 380 documents
+Processed 400 documents
+arXiv offset 400: 200 papers
+Processed 420 documents
+Processed 440 documents
+Processed 460 documents
+Processed 480 documents
+Processed 500 documents
+Processed 520 documents
+Processed 540 documents
+Processed 560 documents
+Processed 580 documents
+Processed 600 documents
+arXiv offset 600: 200 papers
+Processed 620 documents
+Processed 640 documents
+Processed 660 documents
+Processed 680 documents
+Processed 700 documents
+Processed 720 documents
+Processed 740 documents
+Processed 760 documents
+Processed 780 documents
+Processed 800 documents
+arXiv offset 800: 200 papers
+Processed 820 documents
+Processed 840 documents
+Processed 860 documents
+Processed 880 documents
+Processed 900 documents
+Processed 920 documents
+Processed 940 documents
+Processed 960 documents
+Processed 980 documents
+Processed 1000 documents
+arXiv offset 1000: 200 papers
+Processed 1020 documents
+Processed 1040 documents
+Processed 1060 documents
+Processed 1080 documents
+Processed 1100 documents
+Processed 1120 documents
+Processed 1140 documents
+Processed 1160 documents
+Processed 1180 documents
+Processed 1200 documents
+arXiv offset 1200: 200 papers
+Processed 1220 documents
+Processed 1240 documents
+Processed 1260 documents
+Processed 1280 documents
+Processed 1300 documents
+Processed 1320 documents
+Processed 1340 documents
+Processed 1360 documents
+Processed 1380 documents
+Processed 1400 documents
+arXiv offset 1400: 200 papers
+Processed 1420 documents
+Processed 1440 documents
+Processed 1460 documents
+Processed 1480 documents
+Processed 1500 documents
+Processed 1520 documents
+Processed 1540 documents
+Processed 1560 documents
+Processed 1580 documents
+Processed 1600 documents
+arXiv offset 1600: 200 papers
+Processed 1620 documents
+Processed 1640 documents
+Processed 1660 documents
+Processed 1680 documents
+Processed 1700 documents
+Processed 1720 documents
+Processed 1740 documents
+Processed 1760 documents
+Processed 1780 documents
+Processed 1800 documents
+arXiv offset 1800: 200 papers
+Processed 1820 documents
+Processed 1840 documents
+Processed 1860 documents
+Processed 1880 documents
+Processed 1900 documents
+Processed 1920 documents
+Processed 1940 documents
+Processed 1960 documents
+Processed 1980 documents
+Processed 2000 documents
+arXiv offset 2000: 200 papers
+Processed 2020 documents
+Processed 2040 documents
+Processed 2060 documents
+Processed 2080 documents
+Processed 2100 documents
+Processed 2120 documents
+Processed 2140 documents
+Processed 2160 documents
+Processed 2180 documents
+Processed 2200 documents
+arXiv offset 2200: 200 papers
+Processed 2220 documents
+Processed 2240 documents
+Processed 2260 documents
+Processed 2280 documents
+Processed 2300 documents
+Processed 2320 documents
+Processed 2340 documents
+Processed 2360 documents
+Processed 2380 documents
+Processed 2400 documents
+arXiv offset 2400: 200 papers
+Processed 2420 documents
+Processed 2440 documents
+Processed 2460 documents
+Processed 2480 documents
+Processed 2500 documents
+Processed 2520 documents
+Processed 2540 documents
+Processed 2560 documents
+Processed 2580 documents
+Processed 2600 documents
+arXiv offset 2600: 200 papers
+Processed 2620 documents
+Processed 2640 documents
+Processed 2660 documents
+Processed 2680 documents
+Processed 2700 documents
+Processed 2720 documents
+Processed 2740 documents
+Processed 2760 documents
+Processed 2780 documents
+Processed 2800 documents
+arXiv offset 2800: 200 papers
+Processed 2820 documents
+Processed 2840 documents
+Processed 2860 documents
+Processed 2880 documents
+Processed 2900 documents
+Processed 2920 documents
+Processed 2940 documents
+Processed 2960 documents
+Processed 2980 documents
+Processed 3000 documents
+arXiv offset 3000: 200 papers
+Processed 3020 documents
+Processed 3040 documents
+Processed 3060 documents
+Processed 3080 documents
+Processed 3100 documents
+Processed 3120 documents
+Processed 3140 documents
+Processed 3160 documents
+Processed 3180 documents
+Processed 3200 documents
+./ragsearch/sources/rss.py:14: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a filename than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the contents of a file on disk, then something has gone wrong. You should open the file first, using code like this:
+
+    filehandle = open(your filename)
+
+You can then feed the open filehandle into Beautiful Soup instead of using the filename.
+
+However, if you want to parse some data that happens to look like a filename, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  return BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
+arXiv offset 3200: 200 papers
+Processed 3220 documents
+Processed 3240 documents
+Processed 3260 documents
+Processed 3280 documents
+Processed 3300 documents
+Processed 3320 documents
+Processed 3340 documents
+Processed 3360 documents
+Processed 3380 documents
+Processed 3400 documents
+arXiv offset 3400: 200 papers
+Processed 3420 documents
+Processed 3440 documents
+Processed 3460 documents
+Processed 3480 documents
+Processed 3500 documents
+Processed 3520 documents
+Processed 3540 documents
+Processed 3560 documents
+Processed 3580 documents
+Processed 3600 documents
+arXiv offset 3600: 200 papers
+Processed 3620 documents
+Processed 3640 documents
+Processed 3660 documents
+Processed 3680 documents
+Processed 3700 documents
+Processed 3720 documents
+Processed 3740 documents
+Processed 3760 documents
+Processed 3780 documents
+Processed 3800 documents
+arXiv offset 3800: 200 papers
+Processed 3820 documents
+Processed 3840 documents
+Processed 3860 documents
+Processed 3880 documents
+Processed 3900 documents
+Processed 3920 documents
+Processed 3940 documents
+Processed 3960 documents
+Processed 3980 documents
+Processed 4000 documents
+arXiv reached cap 4000
+Processed 4020 documents
+Processed 4040 documents
+Processed 4060 documents
+Processed 4080 documents
+Processed 4100 documents
+Processed 4120 documents
+Processed 4140 documents
+Processed 4160 documents
+Processed 4180 documents
+Processed 4200 documents
+Processed 4220 documents
+Processed 4240 documents
+Processed 4260 documents
+Processed 4280 documents
+Processed 4300 documents
+Processed 4320 documents
+Processed 4340 documents
+Processed 4360 documents
+{"totals": {"arxiv:unchanged": 3999, "arxiv:duplicate": 1, "lab_blog:changed": 18, "lab_blog:unchanged": 139, "lab_blog:new": 92, "habr:new": 2, "habr:unchanged": 107, "habr:changed": 11}, "sources": {"https://export.arxiv.org/api/query:unchanged": 3999, "https://export.arxiv.org/api/query:duplicate": 1, "https://research.google/blog/rss/:changed": 18, "https://research.google/blog/rss/:unchanged": 41, "https://research.google/blog/rss/:new": 1, "https://deepmind.google/blog/rss.xml:new": 29, "https://deepmind.google/blog/rss.xml:unchanged": 30, "https://openai.com/news/rss.xml:unchanged": 58, "https://openai.com/news/rss.xml:new": 2, "https://huggingface.co/blog/feed.xml:new": 60, "https://bair.berkeley.edu/blog/feed.xml:unchanged": 10, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:new": 2, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:unchanged": 31, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:changed": 7, "https://habr.com/ru/rss/hubs/machine_learning/articles/:unchanged": 36, "https://habr.com/ru/rss/hubs/machine_learning/articles/:changed": 4, "https://habr.com/ru/rss/hubs/natural_language_processing/articles/:unchanged": 40}}
+First exit: 0
+Second refresh
+arXiv offset 0: 200 papers
+Processed 20 documents
+Processed 40 documents
+Processed 60 documents
+Processed 80 documents
+Processed 100 documents
+Processed 120 documents
+Processed 140 documents
+Processed 160 documents
+Processed 180 documents
+Processed 200 documents
+arXiv offset 200: 200 papers
+Processed 220 documents
+Processed 240 documents
+Processed 260 documents
+Processed 280 documents
+Processed 300 documents
+Processed 320 documents
+Processed 340 documents
+Processed 360 documents
+Processed 380 documents
+Processed 400 documents
+arXiv offset 400: 200 papers
+Processed 420 documents
+Processed 440 documents
+Processed 460 documents
+Processed 480 documents
+Processed 500 documents
+Processed 520 documents
+Processed 540 documents
+Processed 560 documents
+Processed 580 documents
+Processed 600 documents
+arXiv offset 600: 200 papers
+Processed 620 documents
+Processed 640 documents
+Processed 660 documents
+Processed 680 documents
+Processed 700 documents
+Processed 720 documents
+Processed 740 documents
+Processed 760 documents
+Processed 780 documents
+Processed 800 documents
+arXiv offset 800: 200 papers
+Processed 820 documents
+Processed 840 documents
+Processed 860 documents
+Processed 880 documents
+Processed 900 documents
+Processed 920 documents
+Processed 940 documents
+Processed 960 documents
+Processed 980 documents
+Processed 1000 documents
+arXiv offset 1000: 200 papers
+Processed 1020 documents
+Processed 1040 documents
+Processed 1060 documents
+Processed 1080 documents
+Processed 1100 documents
+Processed 1120 documents
+Processed 1140 documents
+Processed 1160 documents
+Processed 1180 documents
+Processed 1200 documents
+arXiv offset 1200: 200 papers
+Processed 1220 documents
+Processed 1240 documents
+Processed 1260 documents
+Processed 1280 documents
+Processed 1300 documents
+Processed 1320 documents
+Processed 1340 documents
+Processed 1360 documents
+Processed 1380 documents
+Processed 1400 documents
+arXiv offset 1400: 200 papers
+Processed 1420 documents
+Processed 1440 documents
+Processed 1460 documents
+Processed 1480 documents
+Processed 1500 documents
+Processed 1520 documents
+Processed 1540 documents
+Processed 1560 documents
+Processed 1580 documents
+Processed 1600 documents
+arXiv offset 1600: 200 papers
+Processed 1620 documents
+Processed 1640 documents
+Processed 1660 documents
+Processed 1680 documents
+Processed 1700 documents
+Processed 1720 documents
+Processed 1740 documents
+Processed 1760 documents
+Processed 1780 documents
+Processed 1800 documents
+arXiv offset 1800: 200 papers
+Processed 1820 documents
+Processed 1840 documents
+Processed 1860 documents
+Processed 1880 documents
+Processed 1900 documents
+Processed 1920 documents
+Processed 1940 documents
+Processed 1960 documents
+Processed 1980 documents
+Processed 2000 documents
+arXiv offset 2000: 200 papers
+Processed 2020 documents
+Processed 2040 documents
+Processed 2060 documents
+Processed 2080 documents
+Processed 2100 documents
+Processed 2120 documents
+Processed 2140 documents
+Processed 2160 documents
+Processed 2180 documents
+Processed 2200 documents
+arXiv offset 2200: 200 papers
+Processed 2220 documents
+Processed 2240 documents
+Processed 2260 documents
+Processed 2280 documents
+Processed 2300 documents
+Processed 2320 documents
+Processed 2340 documents
+Processed 2360 documents
+Processed 2380 documents
+Processed 2400 documents
+arXiv offset 2400: 200 papers
+Processed 2420 documents
+Processed 2440 documents
+Processed 2460 documents
+Processed 2480 documents
+Processed 2500 documents
+Processed 2520 documents
+Processed 2540 documents
+Processed 2560 documents
+Processed 2580 documents
+Processed 2600 documents
+arXiv offset 2600: 200 papers
+Processed 2620 documents
+Processed 2640 documents
+Processed 2660 documents
+Processed 2680 documents
+Processed 2700 documents
+Processed 2720 documents
+Processed 2740 documents
+Processed 2760 documents
+Processed 2780 documents
+Processed 2800 documents
+arXiv offset 2800: 200 papers
+Processed 2820 documents
+Processed 2840 documents
+Processed 2860 documents
+Processed 2880 documents
+Processed 2900 documents
+Processed 2920 documents
+Processed 2940 documents
+Processed 2960 documents
+Processed 2980 documents
+Processed 3000 documents
+arXiv offset 3000: 200 papers
+Processed 3020 documents
+Processed 3040 documents
+Processed 3060 documents
+Processed 3080 documents
+Processed 3100 documents
+Processed 3120 documents
+Processed 3140 documents
+Processed 3160 documents
+Processed 3180 documents
+Processed 3200 documents
+./ragsearch/sources/rss.py:14: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a filename than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the contents of a file on disk, then something has gone wrong. You should open the file first, using code like this:
+
+    filehandle = open(your filename)
+
+You can then feed the open filehandle into Beautiful Soup instead of using the filename.
+
+However, if you want to parse some data that happens to look like a filename, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  return BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
+arXiv offset 3200: 200 papers
+Processed 3220 documents
+Processed 3240 documents
+Processed 3260 documents
+Processed 3280 documents
+Processed 3300 documents
+Processed 3320 documents
+Processed 3340 documents
+Processed 3360 documents
+Processed 3380 documents
+Processed 3400 documents
+arXiv offset 3400: 200 papers
+Processed 3420 documents
+Processed 3440 documents
+Processed 3460 documents
+Processed 3480 documents
+Processed 3500 documents
+Processed 3520 documents
+Processed 3540 documents
+Processed 3560 documents
+Processed 3580 documents
+Processed 3600 documents
+arXiv offset 3600: 200 papers
+Processed 3620 documents
+Processed 3640 documents
+Processed 3660 documents
+Processed 3680 documents
+Processed 3700 documents
+Processed 3720 documents
+Processed 3740 documents
+Processed 3760 documents
+Processed 3780 documents
+Processed 3800 documents
+arXiv offset 3800: 200 papers
+Processed 3820 documents
+Processed 3840 documents
+Processed 3860 documents
+Processed 3880 documents
+Processed 3900 documents
+Processed 3920 documents
+Processed 3940 documents
+Processed 3960 documents
+Processed 3980 documents
+Processed 4000 documents
+arXiv reached cap 4000
+Processed 4020 documents
+Processed 4040 documents
+Processed 4060 documents
+Processed 4080 documents
+Processed 4100 documents
+Processed 4120 documents
+Processed 4140 documents
+Processed 4160 documents
+Processed 4180 documents
+Processed 4200 documents
+Processed 4220 documents
+Processed 4240 documents
+Processed 4260 documents
+Processed 4280 documents
+Processed 4300 documents
+Processed 4320 documents
+Processed 4340 documents
+Processed 4360 documents
+{"totals": {"arxiv:unchanged": 3999, "arxiv:duplicate": 1, "lab_blog:unchanged": 249, "habr:new": 1, "habr:unchanged": 119}, "sources": {"https://export.arxiv.org/api/query:unchanged": 3999, "https://export.arxiv.org/api/query:duplicate": 1, "https://research.google/blog/rss/:unchanged": 60, "https://deepmind.google/blog/rss.xml:unchanged": 59, "https://openai.com/news/rss.xml:unchanged": 60, "https://huggingface.co/blog/feed.xml:unchanged": 60, "https://bair.berkeley.edu/blog/feed.xml:unchanged": 10, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:new": 1, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:unchanged": 39, "https://habr.com/ru/rss/hubs/machine_learning/articles/:unchanged": 40, "https://habr.com/ru/rss/hubs/natural_language_processing/articles/:unchanged": 40}}
+Second exit: 0
+
+Third refresh
+arXiv offset 0: 200 papers
+Processed 20 documents
+Processed 40 documents
+Processed 60 documents
+Processed 80 documents
+Processed 100 documents
+Processed 120 documents
+Processed 140 documents
+Processed 160 documents
+Processed 180 documents
+Processed 200 documents
+arXiv offset 200: 200 papers
+Processed 220 documents
+Processed 240 documents
+Processed 260 documents
+Processed 280 documents
+Processed 300 documents
+Processed 320 documents
+Processed 340 documents
+Processed 360 documents
+Processed 380 documents
+Processed 400 documents
+arXiv offset 400: 200 papers
+Processed 420 documents
+Processed 440 documents
+Processed 460 documents
+Processed 480 documents
+Processed 500 documents
+Processed 520 documents
+Processed 540 documents
+Processed 560 documents
+Processed 580 documents
+Processed 600 documents
+arXiv offset 600: 200 papers
+Processed 620 documents
+Processed 640 documents
+Processed 660 documents
+Processed 680 documents
+Processed 700 documents
+Processed 720 documents
+Processed 740 documents
+Processed 760 documents
+Processed 780 documents
+Processed 800 documents
+arXiv offset 800: 200 papers
+Processed 820 documents
+Processed 840 documents
+Processed 860 documents
+Processed 880 documents
+Processed 900 documents
+Processed 920 documents
+Processed 940 documents
+Processed 960 documents
+Processed 980 documents
+Processed 1000 documents
+arXiv offset 1000: 200 papers
+Processed 1020 documents
+Processed 1040 documents
+Processed 1060 documents
+Processed 1080 documents
+Processed 1100 documents
+Processed 1120 documents
+Processed 1140 documents
+Processed 1160 documents
+Processed 1180 documents
+Processed 1200 documents
+arXiv offset 1200: 200 papers
+Processed 1220 documents
+Processed 1240 documents
+Processed 1260 documents
+Processed 1280 documents
+Processed 1300 documents
+Processed 1320 documents
+Processed 1340 documents
+Processed 1360 documents
+Processed 1380 documents
+Processed 1400 documents
+arXiv offset 1400: 200 papers
+Processed 1420 documents
+Processed 1440 documents
+Processed 1460 documents
+Processed 1480 documents
+Processed 1500 documents
+Processed 1520 documents
+Processed 1540 documents
+Processed 1560 documents
+Processed 1580 documents
+Processed 1600 documents
+arXiv offset 1600: 200 papers
+Processed 1620 documents
+Processed 1640 documents
+Processed 1660 documents
+Processed 1680 documents
+Processed 1700 documents
+Processed 1720 documents
+Processed 1740 documents
+Processed 1760 documents
+Processed 1780 documents
+Processed 1800 documents
+arXiv offset 1800: 200 papers
+Processed 1820 documents
+Processed 1840 documents
+Processed 1860 documents
+Processed 1880 documents
+Processed 1900 documents
+Processed 1920 documents
+Processed 1940 documents
+Processed 1960 documents
+Processed 1980 documents
+Processed 2000 documents
+arXiv offset 2000: 200 papers
+Processed 2020 documents
+Processed 2040 documents
+Processed 2060 documents
+Processed 2080 documents
+Processed 2100 documents
+Processed 2120 documents
+Processed 2140 documents
+Processed 2160 documents
+Processed 2180 documents
+Processed 2200 documents
+arXiv offset 2200: 200 papers
+Processed 2220 documents
+Processed 2240 documents
+Processed 2260 documents
+Processed 2280 documents
+Processed 2300 documents
+Processed 2320 documents
+Processed 2340 documents
+Processed 2360 documents
+Processed 2380 documents
+Processed 2400 documents
+arXiv offset 2400: 200 papers
+Processed 2420 documents
+Processed 2440 documents
+Processed 2460 documents
+Processed 2480 documents
+Processed 2500 documents
+Processed 2520 documents
+Processed 2540 documents
+Processed 2560 documents
+Processed 2580 documents
+Processed 2600 documents
+arXiv offset 2600: 200 papers
+Processed 2620 documents
+Processed 2640 documents
+Processed 2660 documents
+Processed 2680 documents
+Processed 2700 documents
+Processed 2720 documents
+Processed 2740 documents
+Processed 2760 documents
+Processed 2780 documents
+Processed 2800 documents
+arXiv offset 2800: 200 papers
+Processed 2820 documents
+Processed 2840 documents
+Processed 2860 documents
+Processed 2880 documents
+Processed 2900 documents
+Processed 2920 documents
+Processed 2940 documents
+Processed 2960 documents
+Processed 2980 documents
+Processed 3000 documents
+arXiv offset 3000: 200 papers
+Processed 3020 documents
+Processed 3040 documents
+Processed 3060 documents
+Processed 3080 documents
+Processed 3100 documents
+Processed 3120 documents
+Processed 3140 documents
+Processed 3160 documents
+Processed 3180 documents
+Processed 3200 documents
+./ragsearch/sources/rss.py:14: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a filename than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the contents of a file on disk, then something has gone wrong. You should open the file first, using code like this:
+
+    filehandle = open(your filename)
+
+You can then feed the open filehandle into Beautiful Soup instead of using the filename.
+
+However, if you want to parse some data that happens to look like a filename, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  return BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
+arXiv offset 3200: 200 papers
+Processed 3220 documents
+Processed 3240 documents
+Processed 3260 documents
+Processed 3280 documents
+Processed 3300 documents
+Processed 3320 documents
+Processed 3340 documents
+Processed 3360 documents
+Processed 3380 documents
+Processed 3400 documents
+arXiv offset 3400: 200 papers
+Processed 3420 documents
+Processed 3440 documents
+Processed 3460 documents
+Processed 3480 documents
+Processed 3500 documents
+Processed 3520 documents
+Processed 3540 documents
+Processed 3560 documents
+Processed 3580 documents
+Processed 3600 documents
+arXiv offset 3600: 200 papers
+Processed 3620 documents
+Processed 3640 documents
+Processed 3660 documents
+Processed 3680 documents
+Processed 3700 documents
+Processed 3720 documents
+Processed 3740 documents
+Processed 3760 documents
+Processed 3780 documents
+Processed 3800 documents
+arXiv offset 3800: 200 papers
+Processed 3820 documents
+Processed 3840 documents
+Processed 3860 documents
+Processed 3880 documents
+Processed 3900 documents
+Processed 3920 documents
+Processed 3940 documents
+Processed 3960 documents
+Processed 3980 documents
+Processed 4000 documents
+arXiv reached cap 4000
+Processed 4020 documents
+Processed 4040 documents
+Processed 4060 documents
+Processed 4080 documents
+Processed 4100 documents
+Processed 4120 documents
+Processed 4140 documents
+Processed 4160 documents
+Processed 4180 documents
+Processed 4200 documents
+Processed 4220 documents
+Processed 4240 documents
+Processed 4260 documents
+Processed 4280 documents
+Processed 4300 documents
+Processed 4320 documents
+Processed 4340 documents
+Processed 4360 documents
+{"totals": {"arxiv:unchanged": 3999, "arxiv:duplicate": 1, "lab_blog:unchanged": 249, "habr:unchanged": 120}, "sources": {"https://export.arxiv.org/api/query:unchanged": 3999, "https://export.arxiv.org/api/query:duplicate": 1, "https://research.google/blog/rss/:unchanged": 60, "https://deepmind.google/blog/rss.xml:unchanged": 59, "https://openai.com/news/rss.xml:unchanged": 60, "https://huggingface.co/blog/feed.xml:unchanged": 60, "https://bair.berkeley.edu/blog/feed.xml:unchanged": 10, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:unchanged": 40, "https://habr.com/ru/rss/hubs/machine_learning/articles/:unchanged": 40, "https://habr.com/ru/rss/hubs/natural_language_processing/articles/:unchanged": 40}}
+Third exit: 0
+Fourth refresh
+arXiv offset 0: 200 papers
+Processed 20 documents
+Processed 40 documents
+Processed 60 documents
+Processed 80 documents
+Processed 100 documents
+Processed 120 documents
+Processed 140 documents
+Processed 160 documents
+Processed 180 documents
+Processed 200 documents
+arXiv offset 200: 200 papers
+Processed 220 documents
+Processed 240 documents
+Processed 260 documents
+Processed 280 documents
+Processed 300 documents
+Processed 320 documents
+Processed 340 documents
+Processed 360 documents
+Processed 380 documents
+Processed 400 documents
+arXiv offset 400: 200 papers
+Processed 420 documents
+Processed 440 documents
+Processed 460 documents
+Processed 480 documents
+Processed 500 documents
+Processed 520 documents
+Processed 540 documents
+Processed 560 documents
+Processed 580 documents
+Processed 600 documents
+arXiv offset 600: 200 papers
+Processed 620 documents
+Processed 640 documents
+Processed 660 documents
+Processed 680 documents
+Processed 700 documents
+Processed 720 documents
+Processed 740 documents
+Processed 760 documents
+Processed 780 documents
+Processed 800 documents
+arXiv offset 800: 200 papers
+Processed 820 documents
+Processed 840 documents
+Processed 860 documents
+Processed 880 documents
+Processed 900 documents
+Processed 920 documents
+Processed 940 documents
+Processed 960 documents
+Processed 980 documents
+Processed 1000 documents
+arXiv offset 1000: 200 papers
+Processed 1020 documents
+Processed 1040 documents
+Processed 1060 documents
+Processed 1080 documents
+Processed 1100 documents
+Processed 1120 documents
+Processed 1140 documents
+Processed 1160 documents
+Processed 1180 documents
+Processed 1200 documents
+arXiv offset 1200: 200 papers
+Processed 1220 documents
+Processed 1240 documents
+Processed 1260 documents
+Processed 1280 documents
+Processed 1300 documents
+Processed 1320 documents
+Processed 1340 documents
+Processed 1360 documents
+Processed 1380 documents
+Processed 1400 documents
+arXiv offset 1400: 200 papers
+Processed 1420 documents
+Processed 1440 documents
+Processed 1460 documents
+Processed 1480 documents
+Processed 1500 documents
+Processed 1520 documents
+Processed 1540 documents
+Processed 1560 documents
+Processed 1580 documents
+Processed 1600 documents
+arXiv offset 1600: 200 papers
+Processed 1620 documents
+Processed 1640 documents
+Processed 1660 documents
+Processed 1680 documents
+Processed 1700 documents
+Processed 1720 documents
+Processed 1740 documents
+Processed 1760 documents
+Processed 1780 documents
+Processed 1800 documents
+arXiv offset 1800: 200 papers
+Processed 1820 documents
+Processed 1840 documents
+Processed 1860 documents
+Processed 1880 documents
+Processed 1900 documents
+Processed 1920 documents
+Processed 1940 documents
+Processed 1960 documents
+Processed 1980 documents
+Processed 2000 documents
+arXiv offset 2000: 200 papers
+Processed 2020 documents
+Processed 2040 documents
+Processed 2060 documents
+Processed 2080 documents
+Processed 2100 documents
+Processed 2120 documents
+Processed 2140 documents
+Processed 2160 documents
+Processed 2180 documents
+Processed 2200 documents
+arXiv offset 2200: 200 papers
+Processed 2220 documents
+Processed 2240 documents
+Processed 2260 documents
+Processed 2280 documents
+Processed 2300 documents
+Processed 2320 documents
+Processed 2340 documents
+Processed 2360 documents
+Processed 2380 documents
+Processed 2400 documents
+arXiv offset 2400: 200 papers
+Processed 2420 documents
+Processed 2440 documents
+Processed 2460 documents
+Processed 2480 documents
+Processed 2500 documents
+Processed 2520 documents
+Processed 2540 documents
+Processed 2560 documents
+Processed 2580 documents
+Processed 2600 documents
+arXiv offset 2600: 200 papers
+Processed 2620 documents
+Processed 2640 documents
+Processed 2660 documents
+Processed 2680 documents
+Processed 2700 documents
+Processed 2720 documents
+Processed 2740 documents
+Processed 2760 documents
+Processed 2780 documents
+Processed 2800 documents
+arXiv offset 2800: 200 papers
+Processed 2820 documents
+Processed 2840 documents
+Processed 2860 documents
+Processed 2880 documents
+Processed 2900 documents
+Processed 2920 documents
+Processed 2940 documents
+Processed 2960 documents
+Processed 2980 documents
+Processed 3000 documents
+arXiv offset 3000: 200 papers
+Processed 3020 documents
+Processed 3040 documents
+Processed 3060 documents
+Processed 3080 documents
+Processed 3100 documents
+Processed 3120 documents
+Processed 3140 documents
+Processed 3160 documents
+Processed 3180 documents
+Processed 3200 documents
+./ragsearch/sources/rss.py:14: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a filename than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the contents of a file on disk, then something has gone wrong. You should open the file first, using code like this:
+
+    filehandle = open(your filename)
+
+You can then feed the open filehandle into Beautiful Soup instead of using the filename.
+
+However, if you want to parse some data that happens to look like a filename, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  return BeautifulSoup(text or "", "html.parser").get_text(" ", strip=True)
+arXiv offset 3200: 200 papers
+Processed 3220 documents
+Processed 3240 documents
+Processed 3260 documents
+Processed 3280 documents
+Processed 3300 documents
+Processed 3320 documents
+Processed 3340 documents
+Processed 3360 documents
+Processed 3380 documents
+Processed 3400 documents
+arXiv offset 3400: 200 papers
+Processed 3420 documents
+Processed 3440 documents
+Processed 3460 documents
+Processed 3480 documents
+Processed 3500 documents
+Processed 3520 documents
+Processed 3540 documents
+Processed 3560 documents
+Processed 3580 documents
+Processed 3600 documents
+arXiv offset 3600: 200 papers
+Processed 3620 documents
+Processed 3640 documents
+Processed 3660 documents
+Processed 3680 documents
+Processed 3700 documents
+Processed 3720 documents
+Processed 3740 documents
+Processed 3760 documents
+Processed 3780 documents
+Processed 3800 documents
+arXiv offset 3800: 200 papers
+Processed 3820 documents
+Processed 3840 documents
+Processed 3860 documents
+Processed 3880 documents
+Processed 3900 documents
+Processed 3920 documents
+Processed 3940 documents
+Processed 3960 documents
+Processed 3980 documents
+Processed 4000 documents
+arXiv reached cap 4000
+Processed 4020 documents
+Processed 4040 documents
+Processed 4060 documents
+Processed 4080 documents
+Processed 4100 documents
+Processed 4120 documents
+Processed 4140 documents
+Processed 4160 documents
+Processed 4180 documents
+Processed 4200 documents
+Processed 4220 documents
+Processed 4240 documents
+Processed 4260 documents
+Processed 4280 documents
+Processed 4300 documents
+Processed 4320 documents
+Processed 4340 documents
+Processed 4360 documents
+{"totals": {"arxiv:unchanged": 3999, "arxiv:duplicate": 1, "lab_blog:unchanged": 249, "habr:new": 1, "habr:unchanged": 119}, "sources": {"https://export.arxiv.org/api/query:unchanged": 3999, "https://export.arxiv.org/api/query:duplicate": 1, "https://research.google/blog/rss/:unchanged": 60, "https://deepmind.google/blog/rss.xml:unchanged": 59, "https://openai.com/news/rss.xml:unchanged": 60, "https://huggingface.co/blog/feed.xml:unchanged": 60, "https://bair.berkeley.edu/blog/feed.xml:unchanged": 10, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:new": 1, "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/:unchanged": 39, "https://habr.com/ru/rss/hubs/machine_learning/articles/:unchanged": 40, "https://habr.com/ru/rss/hubs/natural_language_processing/articles/:unchanged": 40}}
+Fourth exit: 0

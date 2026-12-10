@@ -1,0 +1,2 @@
+Installed 2 packages in 30ms
+playwright import ok
