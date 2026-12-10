@@ -1,0 +1,6 @@
+[wikipedia]
+api = "https://ru.wikipedia.org/w/api.php"
+categories = ["Категория:Информационный поиск", "Категория:Базы данных"]
+limit = 200
+[rss]
+feeds = ["https://habr.com/ru/rss/hubs/python/articles/", "https://habr.com/ru/rss/hubs/search_technologies/articles/"]
