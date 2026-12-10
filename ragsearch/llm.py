@@ -20,3 +20,13 @@ def generate(question, fragments, transport=None):
         )
         response.raise_for_status()
         return response.json()["choices"][0]["message"]["content"]
+
+
+def answer_with_fallback(question, fragments):
+    from ragsearch.answer import answer
+
+    try:
+        generated = generate(question, fragments) if fragments else None
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
+        return answer(question, fragments) + " (Генерация недоступна, показана выжимка.)"
+    return generated or answer(question, fragments)

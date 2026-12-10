@@ -45,7 +45,7 @@ def test_unavailable_vector_falls_back(tmp_path, monkeypatch):
 
 def test_hybrid_combines_rankings(tmp_path, monkeypatch):
     monkeypatch.setattr("ragsearch.storage.DB", tmp_path / "test.sqlite3")
-    monkeypatch.setattr("ragsearch.api.modes", lambda: ["bm25", "vector", "hybrid"])
+    monkeypatch.setattr("ragsearch.retrieval.modes", lambda: ["bm25", "vector", "hybrid"])
     monkeypatch.setattr("ragsearch.vector.embedder", lambda: FakeEmbedder())
     with connect() as db:
         for number, text in enumerate(["apple banana", "banana"]):

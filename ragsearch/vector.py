@@ -73,15 +73,21 @@ def search_vector(db, query, k, filters):
     clauses, values = [], []
     for column, value, operator in [
         ("source", filters.get("source"), "="),
+        ("source_kind", filters.get("source_kind"), "="),
+        ("lang", filters.get("lang"), "="),
         ("published_at", filters.get("date_from"), ">="),
         ("published_at", filters.get("date_to"), "<="),
     ]:
         if value:
             clauses.append(f"d.{column}{operator}?")
             values.append(str(value))
+    if filters.get("tag"):
+        clauses.append("EXISTS (SELECT 1 FROM json_each(d.tags) WHERE value=?)")
+        values.append(filters["tag"])
     where = " AND ".join(clauses) or "1=1"
     records = db.execute(
-        "SELECT c.*,d.title,d.url,d.source,d.published_at,e.vector FROM chunks c "
+        "SELECT c.*,d.title,d.url,d.source,d.published_at,d.source_kind,d.lang, "
+        "d.tags,d.authors,e.vector FROM chunks c "
         "JOIN documents d ON d.id=c.document_id JOIN embeddings e ON e.chunk_id=c.id "
         f"WHERE e.model=? AND {where}",
         [MODEL, *values],

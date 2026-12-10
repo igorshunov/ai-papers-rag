@@ -11,12 +11,14 @@ def refresh(resume=False):
     db = connect()
     counts = Counter()
     changed_ids = []
+    per_source = Counter()
     try:
         existing = {row[0] for row in db.execute("SELECT url FROM documents")} if resume else set()
         stream = crawl(existing) if resume else crawl()
         for doc in stream:
             result = save(db, doc)
-            counts[f"{doc['source']}:{result}"] += 1
+            counts[f"{doc.get('source_kind', doc['source'])}:{result}"] += 1
+            per_source[f"{doc['source']}:{result}"] += 1
             if sum(counts.values()) % 20 == 0:
                 print(f"Processed {sum(counts.values())} documents", flush=True)
             if result in ("new", "changed"):
@@ -26,7 +28,7 @@ def refresh(resume=False):
     finally:
         if changed_ids:
             index(db, changed_ids)
-        print(json.dumps(counts, ensure_ascii=False), flush=True)
+        print(json.dumps({"totals": counts, "sources": per_source}, ensure_ascii=False), flush=True)
         db.close()
 
 
@@ -49,24 +51,18 @@ def main():
 
         print(json.dumps(stats(), ensure_ascii=False, indent=2))
     else:
-        import threading
-
         import uvicorn
 
-        if args.refresh_every:
+        from ragsearch.worker import RefreshWorker
 
-            def worker():
-                import time
-
-                while True:
-                    time.sleep(args.refresh_every * 60)
-                    try:
-                        refresh()
-                    except Exception as exc:
-                        print(f"Refresh failed: {exc}", flush=True)
-
-            threading.Thread(target=worker, daemon=True).start()
-        uvicorn.run("ragsearch.api:app", host="127.0.0.1", port=8000)
+        worker = RefreshWorker(refresh, args.refresh_every) if args.refresh_every else None
+        if worker:
+            worker.start()
+        try:
+            uvicorn.run("ragsearch.api:app", host="127.0.0.1", port=8000)
+        finally:
+            if worker:
+                worker.stop()
 
 
 if __name__ == "__main__":
