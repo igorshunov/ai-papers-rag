@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 from ragsearch.sources.rss import ATOM, clean_html, parse_date
 
 
-def papers(content, api):
+def papers(content, api, name="arXiv"):
     root = ET.fromstring(content)
     for entry in root.findall(f"{ATOM}entry"):
         url = entry.findtext(f"{ATOM}id", "").replace("http://", "https://")
@@ -18,6 +18,7 @@ def papers(content, api):
             authors=[n.text for n in entry.findall(f"{ATOM}author/{ATOM}name") if n.text],
             tags=[n.get("term") for n in entry.findall(f"{ATOM}category") if n.get("term")],
             source=api,
+            source_name=name,
             source_kind="arxiv",
             lang="en",
         )
@@ -33,7 +34,13 @@ def crawl_arxiv(fetch, config):
             start=start,
             max_results=200,
         )
-        batch = list(papers(fetch.get(config["api"], params=params).content, config["api"]))
+        batch = list(
+            papers(
+                fetch.get(config["api"], params=params).content,
+                config["api"],
+                config.get("name", "arXiv"),
+            )
+        )
         print(f"arXiv offset {start}: {len(batch)} papers", flush=True)
         for paper in batch:
             if not paper["published_at"] or paper["published_at"] < cutoff:

@@ -38,6 +38,11 @@ def stats():
             "sources": dict(
                 db.execute("SELECT source,count(*) FROM documents GROUP BY source").fetchall()
             ),
+            "source_names": dict(
+                db.execute(
+                    "SELECT source,max(source_name) FROM documents GROUP BY source"
+                ).fetchall()
+            ),
             "source_kinds": dict(
                 db.execute(
                     "SELECT source_kind,count(*) FROM documents GROUP BY source_kind"
@@ -84,7 +89,13 @@ def ask(options: Annotated[SearchOptions, Query()]):
         "fragments": fragments,
         "mode_used": retrieved["mode_used"],
         "sources": [
-            {"title": f["title"], "url": f["url"], "source": f["source"], "date": f["published_at"]}
+            {
+                "title": f["title"],
+                "url": f["url"],
+                "source": f["source"],
+                "source_name": f["source_name"],
+                "date": f["published_at"],
+            }
             for f in fragments
         ],
     }

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import sqlite3
+import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -25,10 +26,22 @@ def connect():
     CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
     """)
     columns = {row[1] for row in db.execute("PRAGMA table_info(documents)")}
-    for name in ("source_kind", "lang", "authors", "tags", "feed_hash"):
+    for name in ("source_kind", "lang", "authors", "tags", "feed_hash", "source_name"):
         if name not in columns:
             db.execute(f"ALTER TABLE documents ADD COLUMN {name} TEXT")
+    if "source_name" not in columns:
+        populate_source_names(db)
     return db
+
+
+def populate_source_names(db):
+    with open("sources.toml", "rb") as file:
+        config = tomllib.load(file)
+    names = [(feed["name"], feed["url"]) for feed in config["feeds"]]
+    names.append((config["arxiv"]["name"], config["arxiv"]["api"]))
+    db.executemany("UPDATE documents SET source_name=? WHERE source=?", names)
+    db.execute("UPDATE documents SET source_name=source WHERE source_name IS NULL")
+    db.commit()
 
 
 def save(db, doc):
@@ -37,7 +50,7 @@ def save(db, doc):
         return "empty"
     digest = hashlib.sha256(" ".join(text.split()).encode()).hexdigest()
     old = db.execute(
-        "SELECT id, text_hash, text FROM documents WHERE url=?", (doc["url"],)
+        "SELECT id, text_hash, text, source FROM documents WHERE url=?", (doc["url"],)
     ).fetchone()
     duplicate = db.execute(
         "SELECT id FROM documents WHERE text_hash=? AND url<>?", (digest, doc["url"])
@@ -45,8 +58,11 @@ def save(db, doc):
     if duplicate:
         return "duplicate"
     if old and old["text_hash"] == digest and old["text"] == text:
-        if doc.get("feed_hash"):
-            db.execute("UPDATE documents SET feed_hash=? WHERE id=?", (doc["feed_hash"], old["id"]))
+        if doc["source"] == old["source"]:
+            db.execute(
+                "UPDATE documents SET feed_hash=COALESCE(?,feed_hash), source_name=? WHERE id=?",
+                (doc.get("feed_hash"), doc.get("source_name", doc["source"]), old["id"]),
+            )
             db.commit()
         return "unchanged"
     values = (
@@ -62,14 +78,16 @@ def save(db, doc):
         json.dumps(doc.get("authors", []), ensure_ascii=False),
         json.dumps(doc.get("tags", []), ensure_ascii=False),
         doc.get("feed_hash"),
+        doc.get("source_name", doc["source"]),
     )
     db.execute(
         """INSERT INTO documents(source,title,url,text,published_at,text_hash,fetched_at,
-        source_kind,lang,authors,tags,feed_hash)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
+        source_kind,lang,authors,tags,feed_hash,source_name)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
         title=excluded.title,text=excluded.text,published_at=excluded.published_at,
         text_hash=excluded.text_hash,fetched_at=excluded.fetched_at,source_kind=excluded.source_kind,
-        lang=excluded.lang,authors=excluded.authors,tags=excluded.tags,feed_hash=excluded.feed_hash""",
+        lang=excluded.lang,authors=excluded.authors,tags=excluded.tags,feed_hash=excluded.feed_hash,
+        source_name=excluded.source_name""",
         values,
     )
     db.commit()

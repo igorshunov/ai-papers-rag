@@ -57,7 +57,7 @@ def search(db, query, k=5, **filters):
     where = " AND ".join(clauses) or "1=1"
     rows = db.execute(
         "SELECT c.*,d.title,d.url,d.source,d.published_at,d.source_kind,d.lang, "
-        "d.tags,d.authors FROM chunks c "
+        "d.tags,d.authors,d.source_name FROM chunks c "
         f"JOIN documents d ON d.id=c.document_id WHERE {where}",
         args,
     ).fetchall()

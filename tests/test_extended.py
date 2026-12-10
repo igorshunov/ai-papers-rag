@@ -380,3 +380,45 @@ def test_sentence_rejects_flowchart_list_glued_together():
 
     text = "Кандидаты → Оценка на тестовом наборе → Отбор лучших → Генерация новых кандидатов → …"
     assert list(complete_sentences({"text": text})) == []
+
+
+def test_source_names_in_api_and_stats(tmp_path, monkeypatch):
+    monkeypatch.setattr("ragsearch.storage.DB", tmp_path / "named.sqlite3")
+    with connect() as db:
+        save(
+            db,
+            {
+                "url": "https://example.org/a",
+                "title": "Article",
+                "text": "apple result",
+                "source": "https://example.org/feed",
+                "source_name": "Example Lab",
+                "source_kind": "lab_blog",
+                "lang": "en",
+            },
+        )
+        index(db)
+    client = TestClient(app)
+    stats = client.get("/stats").json()
+    assert stats["source_names"]["https://example.org/feed"] == "Example Lab"
+    result = client.get("/search", params={"q": "apple"}).json()
+    assert result["results"][0]["source_name"] == "Example Lab"
+    answer = client.get("/ask", params={"q": "apple"}).json()
+    assert answer["sources"][0]["source_name"] == "Example Lab"
+
+
+def test_existing_database_migrates_source_names(tmp_path, monkeypatch):
+    import sqlite3
+
+    path = tmp_path / "old.sqlite3"
+    with sqlite3.connect(path) as old:
+        old.execute("""CREATE TABLE documents(id INTEGER PRIMARY KEY, source TEXT, title TEXT,
+                    url TEXT UNIQUE, text TEXT, published_at TEXT, text_hash TEXT,
+                    fetched_at TEXT)""")
+        old.execute(
+            "INSERT INTO documents(source,title,url,text) VALUES(?,?,?,?)",
+            ("https://export.arxiv.org/api/query", "Title", "https://example.org", "text"),
+        )
+    monkeypatch.setattr("ragsearch.storage.DB", path)
+    with connect() as db:
+        assert db.execute("SELECT source_name FROM documents").fetchone()[0] == "arXiv"

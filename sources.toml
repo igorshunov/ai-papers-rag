@@ -1,5 +1,6 @@
 [arxiv]
 api = "https://export.arxiv.org/api/query"
+name = "arXiv"
 search_query = "cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CV"
 days = 14
 limit = 12000
@@ -8,31 +9,39 @@ limit = 12000
 source_kind = "lab_blog"
 lang = "en"
 url = "https://research.google/blog/rss/"
+name = "Google Research"
 [[feeds]]
 source_kind = "lab_blog"
 lang = "en"
 url = "https://deepmind.google/blog/rss.xml"
+name = "Google DeepMind"
 [[feeds]]
 source_kind = "lab_blog"
 lang = "en"
 url = "https://openai.com/news/rss.xml"
+name = "OpenAI"
 [[feeds]]
 source_kind = "lab_blog"
 lang = "en"
 url = "https://huggingface.co/blog/feed.xml"
+name = "Hugging Face"
 [[feeds]]
 source_kind = "lab_blog"
 lang = "en"
 url = "https://bair.berkeley.edu/blog/feed.xml"
+name = "BAIR"
 [[feeds]]
 source_kind = "habr"
 lang = "ru"
 url = "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/"
+name = "Хабр: ИИ"
 [[feeds]]
 source_kind = "habr"
 lang = "ru"
 url = "https://habr.com/ru/rss/hubs/machine_learning/articles/"
+name = "Хабр: ML"
 [[feeds]]
 source_kind = "habr"
 lang = "ru"
 url = "https://habr.com/ru/rss/hubs/natural_language_processing/articles/"
+name = "Хабр: NLP"

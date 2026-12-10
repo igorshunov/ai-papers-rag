@@ -106,7 +106,7 @@ def search_vector(db, query, k, filters):
     where = " AND ".join(clauses) or "1=1"
     records = db.execute(
         "SELECT c.*,d.title,d.url,d.source,d.published_at,d.source_kind,d.lang, "
-        "d.tags,d.authors,e.vector FROM chunks c "
+        "d.tags,d.authors,d.source_name,e.vector FROM chunks c "
         "JOIN documents d ON d.id=c.document_id JOIN embeddings e ON e.chunk_id=c.id "
         f"WHERE e.model=? AND {where} ORDER BY c.id",
         [MODEL, *values],

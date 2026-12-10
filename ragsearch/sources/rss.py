@@ -123,6 +123,9 @@ def feed_documents(fetch, config, existing=None):
         item = enrich_article(fetch, item, existing)
         if item["text"]:
             item.update(
-                source=config["url"], source_kind=config["source_kind"], lang=config["lang"]
+                source=config["url"],
+                source_name=config.get("name", config["url"]),
+                source_kind=config["source_kind"],
+                lang=config["lang"],
             )
             yield item

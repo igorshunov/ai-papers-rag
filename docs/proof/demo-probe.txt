@@ -1,2 +1,2 @@
 codec_name=h264
-duration=18.520000
+duration=70.680000
