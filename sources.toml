@@ -1,6 +1,38 @@
-[wikipedia]
-api = "https://ru.wikipedia.org/w/api.php"
-categories = ["Категория:Информационный поиск", "Категория:Базы данных"]
-limit = 200
-[rss]
-feeds = ["https://habr.com/ru/rss/hubs/python/articles/", "https://habr.com/ru/rss/hubs/search_technologies/articles/", "https://habr.com/ru/rss/hubs/databases/articles/", "https://habr.com/ru/rss/hubs/machine_learning/articles/", "https://habr.com/ru/rss/hubs/programming/articles/", "https://habr.com/ru/rss/hubs/infosecurity/articles/"]
+[arxiv]
+api = "https://export.arxiv.org/api/query"
+search_query = "cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.CV"
+days = 14
+limit = 4000
+
+[[feeds]]
+source_kind = "lab_blog"
+lang = "en"
+url = "https://research.google/blog/rss/"
+[[feeds]]
+source_kind = "lab_blog"
+lang = "en"
+url = "https://deepmind.google/blog/rss.xml"
+[[feeds]]
+source_kind = "lab_blog"
+lang = "en"
+url = "https://openai.com/news/rss.xml"
+[[feeds]]
+source_kind = "lab_blog"
+lang = "en"
+url = "https://huggingface.co/blog/feed.xml"
+[[feeds]]
+source_kind = "lab_blog"
+lang = "en"
+url = "https://bair.berkeley.edu/blog/feed.xml"
+[[feeds]]
+source_kind = "habr"
+lang = "ru"
+url = "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/"
+[[feeds]]
+source_kind = "habr"
+lang = "ru"
+url = "https://habr.com/ru/rss/hubs/machine_learning/articles/"
+[[feeds]]
+source_kind = "habr"
+lang = "ru"
+url = "https://habr.com/ru/rss/hubs/natural_language_processing/articles/"

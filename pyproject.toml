@@ -1,5 +1,5 @@
 [project]
-name = "rag-search"
+name = "ai-papers-rag"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = ["fastapi", "uvicorn", "httpx", "beautifulsoup4", "snowballstemmer"]

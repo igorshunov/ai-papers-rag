@@ -1,4 +1,5 @@
 import hashlib
+import json
 import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,6 +23,10 @@ def connect():
     CREATE INDEX IF NOT EXISTS postings_term ON postings(term);
     CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
     """)
+    columns = {row[1] for row in db.execute("PRAGMA table_info(documents)")}
+    for name in ("source_kind", "lang", "authors", "tags"):
+        if name not in columns:
+            db.execute(f"ALTER TABLE documents ADD COLUMN {name} TEXT")
     return db
 
 
@@ -46,12 +51,18 @@ def save(db, doc):
         doc.get("published_at"),
         digest,
         datetime.now(UTC).isoformat(),
+        doc.get("source_kind", doc["source"]),
+        doc.get("lang"),
+        json.dumps(doc.get("authors", []), ensure_ascii=False),
+        json.dumps(doc.get("tags", []), ensure_ascii=False),
     )
     db.execute(
-        """INSERT INTO documents(source,title,url,text,published_at,text_hash,fetched_at)
-        VALUES(?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
+        """INSERT INTO documents(source,title,url,text,published_at,text_hash,fetched_at,
+        source_kind,lang,authors,tags)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET source=excluded.source,
         title=excluded.title,text=excluded.text,published_at=excluded.published_at,
-        text_hash=excluded.text_hash,fetched_at=excluded.fetched_at""",
+        text_hash=excluded.text_hash,fetched_at=excluded.fetched_at,source_kind=excluded.source_kind,
+        lang=excluded.lang,authors=excluded.authors,tags=excluded.tags""",
         values,
     )
     db.commit()
