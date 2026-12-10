@@ -7,14 +7,18 @@ from ragsearch.sources import crawl
 from ragsearch.storage import connect, save
 
 
-def refresh():
+def refresh(resume=False):
     db = connect()
     counts = Counter()
     changed_ids = []
     try:
-        for doc in crawl():
+        existing = {row[0] for row in db.execute("SELECT url FROM documents")} if resume else set()
+        stream = crawl(existing) if resume else crawl()
+        for doc in stream:
             result = save(db, doc)
             counts[f"{doc['source']}:{result}"] += 1
+            if sum(counts.values()) % 20 == 0:
+                print(f"Processed {sum(counts.values())} documents", flush=True)
             if result in ("new", "changed"):
                 changed_ids.append(
                     db.execute("SELECT id FROM documents WHERE url=?", (doc["url"],)).fetchone()[0]
@@ -32,7 +36,7 @@ def main():
     parser.add_argument("--refresh-every", type=int, default=0)
     args = parser.parse_args()
     if args.command in ("ingest", "refresh"):
-        refresh()
+        refresh(resume=args.command == "ingest")
     elif args.command == "index":
         with connect() as db:
             index(db)

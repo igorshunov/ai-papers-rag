@@ -1,49 +1,29 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "./ragsearch/__main__.py", line 52, in <module>
-    main()
-  File "./ragsearch/__main__.py", line 28, in main
-    refresh()
-  File "./ragsearch/__main__.py", line 13, in refresh
-    for doc in crawl():
-               ^^^^^^^
-  File "./ragsearch/sources.py", line 93, in crawl
-    yield from crawl_wiki(fetch, config["wikipedia"])
-  File "./ragsearch/sources.py", line 60, in crawl_wiki
-    result = fetch.get(api, params=params).json()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "./ragsearch/sources.py", line 40, in get
-    response.raise_for_status()
-  File "./.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
-    raise HTTPStatusError(message, request=request, response=self)
-httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://ru.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5+%D1%80%D0%B5%D0%B5%D1%81%D1%82%D1%80%D1%8B&cmlimit=max&format=json'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
-Category error Категория:Базы данных по частям света: Client error '429 Too Many Requests' for url 'https://ru.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%91%D0%B0%D0%B7%D1%8B+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85+%D0%BF%D0%BE+%D1%87%D0%B0%D1%81%D1%82%D1%8F%D0%BC+%D1%81%D0%B2%D0%B5%D1%82%D0%B0&cmlimit=max&format=json'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
-Category error Категория:Государственные реестры: Client error '429 Too Many Requests' for url 'https://ru.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5+%D1%80%D0%B5%D0%B5%D1%81%D1%82%D1%80%D1%8B&cmlimit=max&format=json'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
-Category error Категория:Базы данных в Интернете: Client error '429 Too Many Requests' for url 'https://ru.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%3A%D0%91%D0%B0%D0%B7%D1%8B+%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85+%D0%B2+%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82%D0%B5&cmlimit=max&format=json'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "./ragsearch/__main__.py", line 63, in <module>
-    uvicorn.run("ragsearch.api:app", host="127.0.0.1", port=8000)
-^^^^^^
-  File "./ragsearch/__main__.py", line 33, in main
-    refresh()
-  File "./ragsearch/__main__.py", line 13, in refresh
-    for doc in crawl():
-               ^^^^^^^
-  File "./ragsearch/sources.py", line 120, in crawl
-    yield from crawl_wiki(fetch, config["wikipedia"])
-  File "./ragsearch/sources.py", line 97, in crawl_wiki
-    pages = fetch.get(api, params=params).json()["query"]["pages"]
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "./ragsearch/sources.py", line 44, in get
-    response.raise_for_status()
-  File "./.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
-    raise HTTPStatusError(message, request=request, response=self)
-httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://ru.wikipedia.org/w/api.php?action=query&prop=extracts%7Cinfo%7Crevisions&inprop=url&rvprop=timestamp&explaintext=1&pageids=6746583%7C8771038%7C4753375%7C7958495%7C5735393%7C5371362%7C8040419%7C8589797%7C126953%7C6920681%7C1454059%7C75755%7C212460%7C2851310%7C4071921%7C11766%7C2477047%7C755192%7C1008122%7C6316029&format=json'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Processed 20 documents
+Processed 40 documents
+Processed 60 documents
+Processed 80 documents
+RSS error https://habr.com/ru/rss/hubs/databases/articles/: Client error '404 Not Found' for url 'https://habr.com/ru/rss/hubs/databases/articles/'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+Processed 100 documents
+Processed 120 documents
+Processed 140 documents
+Processed 160 documents
+Processed 180 documents
+Processed 200 documents
+Processed 220 documents
+Wikipedia skipped: База данных
+Wikipedia skipped: Тезаурус
+Processed 240 documents
+Wikipedia skipped: Расстояние Левенштейна
+Processed 260 documents
+Wikipedia skipped: Поисковая система
+Wikipedia skipped: Глубокая сеть
+Wikipedia skipped: Индексация в поисковых системах
+Processed 280 documents
+Wikipedia skipped: Поисковый спам
+Processed 300 documents
+Processed 320 documents
+Processed 340 documents
+Processed 360 documents
+Processed 380 documents
+{"rss:unchanged": 100, "rss:new": 100, "wikipedia:new": 191, "wikipedia:unchanged": 1}
