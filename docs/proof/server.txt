@@ -1,0 +1,15 @@
+INFO:     Started server process [48602]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61254 - "GET /stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61255 - "GET /search?q=%d0%bf%d0%be%d0%b8%d1%81%d0%ba%d0%be%d0%b2%d0%b0%d1%8f+%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d0%b0&k=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61256 - "GET /search?q=%d0%b1%d0%b0%d0%b7%d1%8b+%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85&k=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61257 - "GET /search?q=%d0%be%d0%b1%d1%80%d0%b0%d0%b1%d0%be%d1%82%d0%ba%d0%b0+%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85+Spark&k=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61258 - "GET /ask?q=%d0%bf%d0%be%d0%b8%d1%81%d0%ba%d0%be%d0%b2%d0%b0%d1%8f+%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d0%b0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61259 - "GET /ask?q=%d0%b1%d0%b0%d0%b7%d1%8b+%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61260 - "GET /ask?q=%d0%be%d0%b1%d1%80%d0%b0%d0%b1%d0%be%d1%82%d0%ba%d0%b0+%d0%b4%d0%b0%d0%bd%d0%bd%d1%8b%d1%85+Spark HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48602]
