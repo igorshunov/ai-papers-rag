@@ -147,3 +147,20 @@ def test_refresh_only_indexes_changes(db, monkeypatch, capsys):
     refresh()
     assert db.execute("SELECT id FROM chunks").fetchone()[0] == first_id
     assert '"rss:unchanged": 1' in capsys.readouterr().out
+
+
+def test_llm_mock_transport(monkeypatch):
+    import httpx
+
+    from ragsearch.llm import generate
+
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.org/v1")
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    def handler(request):
+        assert request.url.path == "/v1/chat/completions"
+        assert b"[1]" in request.content
+        return httpx.Response(200, json={"choices": [{"message": {"content": "Ответ [1]"}}]})
+
+    assert generate("Вопрос", [{"text": "Источник"}], httpx.MockTransport(handler)) == "Ответ [1]"

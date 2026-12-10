@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
+from ragsearch.llm import generate
 from ragsearch.search import answer, search
 from ragsearch.storage import connect
 
@@ -79,7 +80,7 @@ def ask(
 ):
     fragments = retrieve(q, 5, mode, source, date_from, date_to)
     return {
-        "answer": answer(q, fragments),
+        "answer": (generate(q, fragments) if fragments else None) or answer(q, fragments),
         "fragments": fragments,
         "sources": [{"title": f["title"], "url": f["url"]} for f in fragments],
     }
