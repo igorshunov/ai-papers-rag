@@ -85,7 +85,7 @@ def record():
     httpx.get(BASE + "/stats", timeout=180).raise_for_status()
     with tempfile.TemporaryDirectory(dir="docs") as temporary:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(channel="chrome", headless=True)
+            browser = playwright.chromium.launch(headless=True)  # windowless chrome-headless-shell
             context = browser.new_context(
                 viewport={"width": 1440, "height": 900},
                 record_video_dir=temporary,

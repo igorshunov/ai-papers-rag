@@ -69,7 +69,7 @@ $ curl -s http://127.0.0.1:8000/healthz
 
 При проверке 10.12.2026 `/stats` показывал 8015 документов и 9642 фрагмента: 7655 препринтов arXiv, 250 статей блогов лабораторий и 110 статей Хабра; доступны все три режима. Полный JSON содержит разбивку по источникам и диапазон дат. Препринты arXiv охватывают 26.11–09.12.2026 — все 14 дней окна. Показания меняются при обновлении лент.
 
-Скриншоты находятся в `docs/screenshots/`, видео — `docs/demo.mp4`. Для воспроизведения при запущенном локальном сервере и установленном Google Chrome: `uv run --extra vector --with playwright python scripts/record_demo.py`. Скрипт также требует ffmpeg.
+Скриншоты находятся в `docs/screenshots/`, видео — `docs/demo.mp4`. Для воспроизведения при запущенном локальном сервере: `uv run --extra vector --with playwright python scripts/record_demo.py`. Браузер — безоконный `chrome-headless-shell` из Playwright (`playwright install chromium-headless-shell`), окно на экране не появляется. Скрипт также требует ffmpeg.
 
 
 ## Оценка качества
